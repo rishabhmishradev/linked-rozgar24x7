@@ -1,0 +1,39 @@
+[
+  {
+    "test": "test_clean_headings",
+    "status": "PASS"
+  },
+  {
+    "test": "test_spaced_headings",
+    "status": "PASS"
+  },
+  {
+    "test": "test_stylized_headings",
+    "status": "PASS"
+  },
+  {
+    "test": "test_no_headings_fallback",
+    "status": "PASS"
+  },
+  {
+    "test": "test_two_column_reading_order",
+    "status": "PASS"
+  },
+  {
+    "test": "test_collapse_prevention",
+    "status": "PASS"
+  },
+  {
+    "test": "test_false_positive_prevention",
+    "status": "PASS"
+  },
+  {
+    "test": "test_multi_entry_experience",
+    "status": "PASS"
+  },
+  {
+    "passed": 8,
+    "failed": 0,
+    "total": 8
+  }
+]

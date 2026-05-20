@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/wadhwanifoundationportfolio",
+      "destination": "/wadhwanifoundationportfolio/index.html"
+    },
+    {
+      "source": "/wadhwanifoundationportfolio/",
+      "destination": "/wadhwanifoundationportfolio/index.html"
+    },
+    {
+      "source": "**",
+      "destination": "/index.html"
+    }
+  ]
+}

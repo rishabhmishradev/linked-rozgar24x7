@@ -1,0 +1,51 @@
+{
+    "family": "resume-agent-test-frontend-task",
+    "taskRoleArn": "arn:aws:iam::053849129736:role/resume-app-task-role",
+    "executionRoleArn": "arn:aws:iam::053849129736:role/resume-ecs-task-execution-role",
+    "networkMode": "awsvpc",
+    "containerDefinitions": [
+        {
+            "name": "resume-agent-frontend",
+            "image": "053849129736.dkr.ecr.us-east-1.amazonaws.com/resume-agent-frontend:frontend-0.1.0-test.24",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "containerPort": 5173,
+                    "hostPort": 5173,
+                    "protocol": "tcp"
+                }
+            ],
+            "essential": true,
+            "environment": [
+                {
+                    "name": "NODE_ENV",
+                    "value": "test"
+                }
+            ],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/resume-agent-test-frontend/resume-agent-frontend",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            },
+            "systemControls": []
+        }
+    ],
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "runtimePlatform": null,
+    "proxyConfiguration": null,
+    "ipcMode": null,
+    "pidMode": null,
+    "inferenceAccelerators": null,
+    "ephemeralStorage": null
+}

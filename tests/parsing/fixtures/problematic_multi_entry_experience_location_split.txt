@@ -1,0 +1,21 @@
+JANE DOE
+
+PROFESSIONAL EXPERIENCE
+Senior Software Engineer
+Acme Technologies Pvt Ltd
+Bengaluru, India
+Aug 2022 - Present
+- Built backend APIs for workflow automation and reduced manual effort.
+- Partnered with product team to deliver customer-facing features.
+
+Software Engineer
+Beta Systems LLC
+Pune, India
+Jun 2019 - Jul 2022
+- Developed internal services and improved reliability of data pipelines.
+- Implemented CI practices and reduced deployment failure rates.
+
+EDUCATION
+State University
+B.Tech Computer Science
+2015 - 2019

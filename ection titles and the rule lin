@@ -1,0 +1,397 @@
+[33mcommit 227bcb03e6d8d07c73bfc91bbf5405ae21af9410[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mLLM_Layer[m[33m, [m[1;31morigin/LLM_Layer[m[33m)[m
+Author: Prateek Dwivedi <babaprateek915@gmail.com>
+Date:   Sat Apr 4 01:14:32 2026 +0530
+
+    Enhance resume generation with deduplication and improved formatting
+    
+    - Added deduplication logic for tail words in experience and project bullets to enhance clarity.
+    - Introduced new rendering functions for experience, projects, skills, and other sections in LaTeX.
+    - Updated resume normalization to include location in experience entries.
+    - Refactored education entry handling to streamline details and formatting.
+    - Adjusted compacting logic for summary, experience, and projects to limit entries for better readability.
+    - Improved LaTeX template to ensure consistent formatting across sections.
+    - Added a sample LaTeX output for testing and validation.
+
+[1mdiff --git a/app/api_server.py b/app/api_server.py[m
+[1mindex fb1a0fc..34a5d25 100644[m
+[1m--- a/app/api_server.py[m
+[1m+++ b/app/api_server.py[m
+[36m@@ -577,6 +577,47 @@[m [mdef _resume_data_to_generation_input(resume_data: dict[str, Any], fallback_name:[m
+     name = str(contact.get("name") or fallback_name).strip() or "Candidate"[m
+ [m
+     parsed_experience = _coerce_list(entities.get("experience", []))[m
+[32m+[m
+[32m+[m[32m    def _duration_from_experience_row(row: dict[str, Any]) -> str:[m
+[32m+[m[32m        explicit = str(row.get("duration") or row.get("date") or row.get("tenure") or "").strip()[m
+[32m+[m[32m        if explicit:[m
+[32m+[m[32m            return re.sub(r"\s*-\s*", " - ", explicit)[m
+[32m+[m
+[32m+[m[32m        date_ranges = row.get("date_ranges", [])[m
+[32m+[m[32m        if isinstance(date_ranges, list):[m
+[32m+[m[32m            for item in date_ranges:[m
+[32m+[m[32m                if isinstance(item, (list, tuple)) and len(item) >= 2:[m
+[32m+[m[32m                    start = str(item[0]).strip()[m
+[32m+[m[32m                    end = str(item[1]).strip()[m
+[32m+[m[32m                    if start and end:[m
+[32m+[m[32m                        return f"{start} - {end}"[m
+[32m+[m[32m                if isinstance(item, str):[m
+[32m+[m[32m                    text = item.strip()[m
+[32m+[m[32m                    if text:[m
+[32m+[m[32m                        return re.sub(r"\s*-\s*", " - ", text)[m
+[32m+[m
+[32m+[m[32m        years = row.get("years", [])[m
+[32m+[m[32m        if isinstance(years, list):[m
+[32m+[m[32m            year_tokens = [str(y).strip() for y in years if str(y).strip()][m
+[32m+[m[32m            if len(year_tokens) >= 2:[m
+[32m+[m[32m                start = year_tokens[0][m
+[32m+[m[32m                end = year_tokens[-1][m
+[32m+[m[32m                return f"{start} - {end}"[m
+[32m+[m[32m            if len(year_tokens) == 1:[m
+[32m+[m[32m                return year_tokens[0][m
+[32m+[m
+[32m+[m[32m        return ""[m
+[32m+[m
+[32m+[m[32m    def _location_from_experience_row(row: dict[str, Any]) -> str:[m
+[32m+[m[32m        return str([m
+[32m+[m[32m            row.get("location")[m
+[32m+[m[32m            or row.get("city")[m
+[32m+[m[32m            or row.get("state")[m
+[32m+[m[32m            or row.get("country")[m
+[32m+[m[32m            or row.get("place")[m
+[32m+[m[32m            or ""[m
+[32m+[m[32m        ).strip()[m
+[32m+[m
+     experience: list[dict[str, Any]] = [][m
+     for item in parsed_experience:[m
+         row = _coerce_dict(item)[m
+[36m@@ -593,7 +634,8 @@[m [mdef _resume_data_to_generation_input(resume_data: dict[str, Any], fallback_name:[m
+             {[m
+                 "title": str(row.get("role") or row.get("title") or "Professional Experience"),[m
+                 "company": company,[m
+[31m-                "duration": str(row.get("duration") or "").strip(),[m
+[32m+[m[32m                "duration": _duration_from_experience_row(row),[m
+[32m+[m[32m                "location": _location_from_experience_row(row),[m
+                 "bullets": bullets,[m
+             }[m
+         )[m
+[36m@@ -923,6 +965,8 @@[m [masync def fix_ats_with_ai_v1([m
+             resume_data=resume_dict,[m
+             fallback_name=Path(resume_file.filename or "resume").stem,[m
+         )[m
+[32m+[m[32m        generation_input["_omit_summary"] = True[m
+[32m+[m[32m        generation_input["summary"] = ""[m
+         if target_role.strip():[m
+             generation_input["target_role"] = target_role.strip()[m
+ [m
+[1mdiff --git a/app/llm_engine/latex_renderer.py b/app/llm_engine/latex_renderer.py[m
+[1mindex 342bd99..2b225e9 100644[m
+[1m--- a/app/llm_engine/latex_renderer.py[m
+[1m+++ b/app/llm_engine/latex_renderer.py[m
+[36m@@ -14,11 +14,27 @@[m [mfrom app.llm_engine.structured_resume_pipeline import AdditionalSectionEntry, Ex[m
+ [m
+ [m
+ LATEX_TEMPLATE = r"""[m
+[31m-\documentclass[10pt,a4paper]{article}[m
+[31m-\usepackage[margin=0.58in]{geometry}[m
+[32m+[m[32m\documentclass[12pt,a4paper]{article}[m
+[32m+[m[32m\usepackage[margin=0.50in]{geometry}[m
+[32m+[m[32m\usepackage{iftex}[m
+[32m+[m[32m\ifPDFTeX[m
+ \usepackage[T1]{fontenc}[m
+ \usepackage[utf8]{inputenc}[m
+[31m-\usepackage{mathptmx}[m
+[32m+[m[32m\IfFileExists{garamondx.sty}{%[m
+[32m+[m[32m\usepackage{garamondx}[m
+[32m+[m[32m\newcommand{\resumemainfont}{\garamondx}[m
+[32m+[m[32m}{%[m
+[32m+[m[32m\usepackage{ebgaramond}[m
+[32m+[m[32m\newcommand{\resumemainfont}{\ebgaramond}[m
+[32m+[m[32m}[m
+[32m+[m[32m\else[m
+[32m+[m[32m\usepackage{fontspec}[m
+[32m+[m[32m\IfFontExistsTF{Garamond}{\setmainfont{Garamond}}{%[m
+[32m+[m[32m\IfFontExistsTF{EB Garamond}{\setmainfont{EB Garamond}}{\setmainfont{Times New Roman}}%[m
+[32m+[m[32m}[m
+[32m+[m[32m\newcommand{\resumemainfont}{}[m
+[32m+[m[32m\newfontfamily\resumesymbolfont{Symbol}[m
+[32m+[m[32m\fi[m
+ \usepackage[hidelinks]{hyperref}[m
+ \usepackage{enumitem}[m
+ \usepackage{titlesec}[m
+[36m@@ -28,13 +44,19 @@[m [mLATEX_TEMPLATE = r"""[m
+ \setlength{\parskip}{0pt}[m
+ \pagestyle{empty}[m
+ \raggedright[m
+[32m+[m[32m\AtBeginDocument{\resumemainfont}[m
+ \renewcommand{\familydefault}{\rmdefault}[m
+[31m-\setlist[itemize]{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}[m
+[31m-\newcommand{\resumename}[1]{{\fontsize{25}{28}\selectfont\textbf{#1}}}[m
+[31m-\newcommand{\contactline}[1]{{\fontsize{12}{14}\selectfont #1}}[m
+[31m-\newcommand{\sectionline}[1]{\vspace{0.9em}\noindent\textbf{\large\MakeUppercase{#1}}\par\vspace{0.15em}\hrule\vspace{0.6em}}[m
+[31m-\newcommand{\entryheader}[4]{\noindent\textbf{#1}\hfill\textbf{#2}\\\noindent #3\hfill #4\\}[m
+[31m-\newcommand{\projectheader}[3]{\noindent\textbf{#1}\hfill\textit{#2}\\\noindent #3\\}[m
+[32m+[m[32m\setlist[itemize]{leftmargin=14pt,labelindent=0pt,labelwidth=8pt,labelsep=6pt,itemindent=0pt,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}[m
+[32m+[m[32m\newcommand{\resumename}[1]{{\fontsize{22}{24}\selectfont\textbf{#1}}}[m
+[32m+[m[32m\newcommand{\contactline}[1]{{\fontsize{14}{16}\selectfont #1}}[m
+[32m+[m[32m\newcommand{\sectionline}[1]{\vspace{0.70em}\noindent{\fontsize{12}{14}\selectfont\textbf{\MakeUppercase{#1}}}\par\vspace{0.68em}\hrule\vspace{1.00em}}[m
+[32m+[m[32m\newcommand{\resumebullet}{\textbullet}[m
+[32m+[m[32m\newcommand{\entryheader}[4]{%[m
+[32m+[m[32m\noindent\begin{tabular*}{\textwidth}{@{}p{0.72\textwidth}@{\extracolsep{\fill}}r@{}}[m
+[32m+[m[32m\textbf{#1} & \textbf{#2} \\[m
+[32m+[m[32m#3 & #4 \\[m
+[32m+[m[32m\end{tabular*}\par\vspace{-0.02em}}[m
+[32m+[m[32m\newcommand{\projectheader}[3]{\noindent\textbf{#1}\\\if\relax\detokenize{#3}\relax\else\noindent #3\\\fi}[m
+ \begin{document}[m
+ [m
+ \resumename{{{name}}}\\[m
+[36m@@ -60,8 +82,9 @@[m [mLATEX_TEMPLATE = r"""[m
+ [m
+ {additional_sections_block}[m
+ [m
+[31m-\sectionline{Other}[m
+[32m+[m[32m{other_section_start}[m
+ {other_block}[m
+[32m+[m[32m{other_section_end}[m
+ [m
+ \end{document}[m
+ """.strip()[m
+[36m@@ -69,16 +92,16 @@[m [mLATEX_TEMPLATE = r"""[m
+ [m
+ def latex_escape(text: str) -> str:[m
+     replacements = {[m
+[31m-        "\\": r"\\textbackslash{}",[m
+[31m-        "&": r"\\&",[m
+[31m-        "%": r"\\%",[m
+[31m-        "$": r"\\$",[m
+[31m-        "#": r"\\#",[m
+[31m-        "_": r"\\_",[m
+[31m-        "{": r"\\{",[m
+[31m-        "}": r"\\}",[m
+[31m-        "~": r"\\textasciitilde{}",[m
+[31m-        "^": r"\\textasciicircum{}",[m
+[32m+[m[32m        "\\": r"\textbackslash{}",[m
+[32m+[m[32m        "&": r"\&",[m
+[32m+[m[32m        "%": r"\%",[m
+[32m+[m[32m        "$": r"\$",[m
+[32m+[m[32m        "#": r"\#",[m
+[32m+[m[32m        "_": r"\_",[m
+[32m+[m[32m        "{": r"\{",[m
+[32m+[m[32m        "}": r"\}",[m
+[32m+[m[32m        "~": r"\textasciitilde{}",[m
+[32m+[m[32m        "^": r"\textasciicircum{}",[m
+     }[m
+     out = text[m
+     for src, dst in replacements.items():[m
+[36m@@ -89,28 +112,60 @@[m [mdef latex_escape(text: str) -> str:[m
+ def render_contact(resume_data: ResumeData) -> str:[m
+     c = resume_data.get("contact", {})[m
+     parts: List[str] = [][m
+[31m-    for key in ("email", "phone", "linkedin", "github", "location"):[m
+[31m-        value = str(c.get(key, "")).strip()[m
+[31m-        if value:[m
+[31m-            parts.append(latex_escape(value))[m
+[32m+[m
+[32m+[m[32m    email = str(c.get("email", "")).strip()[m
+[32m+[m[32m    if email:[m
+[32m+[m[32m        display = latex_escape(email)[m
+[32m+[m[32m        parts.append(rf"\href{{mailto:{email}}}{{{display}}}")[m
+[32m+[m
+[32m+[m[32m    phone = str(c.get("phone", "")).strip()[m
+[32m+[m[32m    if phone:[m
+[32m+[m[32m        tel_href = re.sub(r"[^+\d]", "", phone)[m
+[32m+[m[32m        display = latex_escape(phone)[m
+[32m+[m[32m        parts.append(rf"\href{{tel:{tel_href}}}{{{display}}}" if tel_href else display)[m
+[32m+[m
+[32m+[m[32m    linkedin = str(c.get("linkedin", "")).strip()[m
+[32m+[m[32m    if linkedin:[m
+[32m+[m[32m        href = linkedin if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", linkedin) else f"https://{linkedin}"[m
+[32m+[m[32m        parts.append(rf"\href{{{href}}}{{{latex_escape(linkedin)}}}")[m
+[32m+[m
+[32m+[m[32m    github = str(c.get("github", "")).strip()[m
+[32m+[m[32m    if github:[m
+[32m+[m[32m        href = github if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", github) else f"https://{github}"[m
+[32m+[m[32m        parts.append(rf"\href{{{href}}}{{{latex_escape(github)}}}")[m
+[32m+[m
+[32m+[m[32m    location = str(c.get("location", "")).strip()[m
+[32m+[m[32m    if location:[m
+[32m+[m[32m        parts.append(latex_escape(location))[m
+[32m+[m
+     return "\\contactline{" + " | ".join(parts) + "}\\\\" if parts else ""[m
+ [m
+ [m
+[32m+[m[32mdef _render_hanging_bullets(items: List[str]) -> str:[m
+[32m+[m[32m    rows: List[str] = [][m
+[32m+[m[32m    for item in items:[m
+[32m+[m[32m        text = str(item).strip()[m
+[32m+[m[32m        if not text:[m
+[32m+[m[32m            continue[m
+[32m+[m[32m        rows.append([m
+[32m+[m[32m            r"\noindent\hangindent=14.2pt\hangafter=1\makebox[0pt][l]{\resumebullet}\kern23pt\hspace*{-10.2pt} " + latex_escape(text) + r"\par"[m
+[32m+[m[32m        )[m
+[32m+[m[32m    return "\n".join(rows)[m
+[32m+[m
+[32m+[m
+ def render_experience(exp_list: List[ExperienceEntry], location: str = "") -> str:[m
+     output: List[str] = [][m
+     for exp in exp_list:[m
+         title = latex_escape(str(exp.get("title", "")))[m
+         company = latex_escape(str(exp.get("company", "")))[m
+         duration = latex_escape(str(exp.get("duration", "")))[m
+[31m-        location_text = latex_escape(location)[m
+[31m-        bullets = exp.get("bullets", [])[m
+[31m-        bullet_lines = "\n".join([f"\\item {latex_escape(str(b))}" for b in bullets if str(b).strip()])[m
+[32m+[m[32m        row_location = str(exp.get("location", "")).strip()[m
+[32m+[m[32m        location_text = latex_escape(row_location or location)[m
+[32m+[m[32m        bullet_lines = _render_hanging_bullets([str(b) for b in exp.get("bullets", [])])[m
+         block = f"""[m
+[31m-\\entryheader{{{company}}}{{{duration}}}{{{title}}}{{{location_text}}}[m
+[31m-\begin{{itemize}}[label=\\textbullet][m
+[31m-{bullet_lines}[m
+[31m-\\end{{itemize}}[m
+[31m-""".strip()[m
+[32m+[m[32m    \\entryheader{{{company}}}{{{duration}}}{{{title}}}{{{location_text}}}[m
+[32m+[m[32m    {bullet_lines}[m
+[32m+[m[32m    """.strip()[m
+         output.append(block)[m
+     return "\n\n".join(output)[m
+ [m
+[36m@@ -119,17 +174,12 @@[m [mdef render_projects(project_list: List[ProjectEntry], location: str = "") -> str[m
+     output: List[str] = [][m
+     for proj in project_list:[m
+         name = latex_escape(str(proj.get("name", "")))[m
+[31m-        tech = proj.get("technologies", [])[m
+[31m-        tech_text = latex_escape(", ".join([str(t).strip() for t in tech if str(t).strip()]))[m
+         location_text = latex_escape(location)[m
+[31m-        bullets = proj.get("bullets", [])[m
+[31m-        bullet_lines = "\n".join([f"\\item {latex_escape(str(b))}" for b in bullets if str(b).strip()])[m
+[32m+[m[32m        bullet_lines = _render_hanging_bullets([str(b) for b in proj.get("bullets", [])])[m
+         block = f"""[m
+[31m-\\projectheader{{{name}}}{{{tech_text}}}{{{location_text}}}[m
+[31m-\\begin{{itemize}}[label=\\textbullet][m
+[31m-{bullet_lines}[m
+[31m-\\end{{itemize}}[m
+[31m-""".strip()[m
+[32m+[m[32m    \\projectheader{{{name}}}{{}}{{{location_text}}}[m
+[32m+[m[32m    {bullet_lines}[m
+[32m+[m[32m    """.strip()[m
+         output.append(block)[m
+     return "\n\n".join(output)[m
+ [m
+[36m@@ -163,7 +213,7 @@[m [mdef render_additional_sections(additional_sections: List[AdditionalSectionEntry][m
+         if bullets:[m
+             bullet_lines = "\n".join([f"\\item {latex_escape(str(item))}" for item in bullets])[m
+             section_lines.extend([[m
+[31m-                r"\begin{itemize}[label=\textbullet]",[m
+[32m+[m[32m                r"\begin{itemize}[label=\resumebullet]",[m
+                 bullet_lines,[m
+                 r"\end{itemize}",[m
+             ])[m
+[36m@@ -179,29 +229,18 @@[m [mdef render_additional_sections(additional_sections: List[AdditionalSectionEntry][m
+ def render_other_block(resume_data: ResumeData) -> str:[m
+     pieces: List[str] = [][m
+ [m
+[31m-    skill_groups = [[m
+[31m-        ("programming_languages", "Technical Skills"),[m
+[31m-        ("data_science", "Data Science"),[m
+[31m-        ("data_visualization", "Data Visualization"),[m
+[31m-        ("databases", "Databases"),[m
+[31m-        ("tools", "Tools"),[m
+[31m-    ][m
+[31m-    flattened_skills: List[str] = [][m
+[31m-    for key, _label in skill_groups:[m
+[31m-        flattened_skills.extend([str(v).strip() for v in resume_data.get("skills", {}).get(key, []) if str(v).strip()])[m
+[31m-    if flattened_skills:[m
+[31m-        pieces.append(f"\\item \\textbf{{Technical Skills:}} {latex_escape(', '.join(flattened_skills))}")[m
+[31m-[m
+     certifications = [str(c).strip() for c in resume_data.get("certifications", []) if str(c).strip()][m
+     if certifications:[m
+[31m-        pieces.append(f"\\item \\textbf{{Certifications:}} {latex_escape(', '.join(certifications))}")[m
+[32m+[m[32m        pieces.append(r"\textbf{Certifications}\\")[m
+[32m+[m[32m        pieces.extend([f"\\item {latex_escape(cert)}" for cert in certifications])[m
+ [m
+     if not pieces:[m
+         return ""[m
+ [m
+     return "\n".join([[m
+[31m-        r"\begin{itemize}[label=\textbullet]",[m
+[31m-        *pieces,[m
+[32m+[m[32m        pieces[0],[m
+[32m+[m[32m        r"\begin{itemize}[label=\resumebullet]",[m
+[32m+[m[32m        *pieces[1:],[m
+         r"\end{itemize}",[m
+     ])[m
+ [m
+[36m@@ -238,7 +277,7 @@[m [mdef _bullet_ready_block_to_latex(text: str) -> str:[m
+         if not bullets:[m
+             return[m
+         chunks.extend([[m
+[31m-            r"\begin{itemize}[label=\textbullet]",[m
+[32m+[m[32m            r"\begin{itemize}[label=\resumebullet]",[m
+             *bullets,[m
+             r"\end{itemize}",[m
+         ])[m
+[36m@@ -263,20 +302,123 @@[m [mdef _education_block_to_latex(text: str) -> str:[m
+     if not lines:[m
+         return ""[m
+ [m
+[32m+[m[32m    month_token = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*"[m
+[32m+[m[32m    date_pattern = re.compile([m
+[32m+[m[32m        rf"(?:{month_token}\s+)?(?:19|20)\d{{2}}\s*[-–]\s*(?:present|(?:{month_token}\s+)?(?:19|20)\d{{2}})",[m
+[32m+[m[32m        re.IGNORECASE,[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m[32m    def _looks_like_date(value: str) -> bool:[m
+[32m+[m[32m        return bool(date_pattern.search(value))[m
+[32m+[m
+[32m+[m[32m    def _looks_like_location(value: str) -> bool:[m
+[32m+[m[32m        return bool(re.search(r",|\bonline\b|\bremote\b|\bhybrid\b", value, re.IGNORECASE))[m
+[32m+[m
+[32m+[m[32m    def _split_institution_location(value: str) -> tuple[str, str]:[m
+[32m+[m[32m        raw = str(value or "").strip()[m
+[32m+[m[32m        if not raw or "," not in raw:[m
+[32m+[m[32m            return raw, ""[m
+[32m+[m[32m        institution, location = raw.split(",", 1)[m
+[32m+[m[32m        return institution.strip(), location.strip()[m
+[32m+[m
+     out: List[str] = [][m
+[32m+[m
+[32m+[m[32m    if any("|" in line for line in lines):[m
+[32m+[m[32m        i = 0[m
+[32m+[m[32m        while i < len(lines):[m
+[32m+[m[32m            line = lines[i][m
+[32m+[m
+[32m+[m[32m            # Handle 2-line education tuples: "Institute, Location" + "Degree | Date"[m
+[32m+[m[32m            if "|" not in line and i + 1 < len(lines) and "|" in lines[i + 1]:[m
+[32m+[m[32m                next_parts = [part.strip() for part in lines[i + 1].split("|") if part.strip()][m
+[32m+[m[32m                if len(next_parts) == 2 and _looks_like_date(next_parts[1]):[m
+[32m+[m[32m                    institution_raw, location_raw = _split_institution_location(line)[m
+[32m+[m[32m                    degree_raw, date_raw = next_parts[m
+[32m+[m[32m                    institution = latex_escape(institution_raw)[m
+[32m+[m[32m                    location = latex_escape(location_raw)[m
+[32m+[m[32m                    degree = latex_escape(degree_raw)[m
+[32m+[m[32m                    duration = latex_escape(date_raw)[m
+[32m+[m
+[32m+[m[32m                    out.append(f"\\noindent\\textbf{{{institution}}}\\hfill\\textbf{{{duration}}}\\\\")[m
+[32m+[m[32m                    if location:[m
+[32m+[m[32m                        out.append(f"\\noindent {degree}\\hfill {location}\\\\")[m
+[32m+[m[32m                    else:[m
+[32m+[m[32m                        out.append(f"\\noindent {degree}\\\\")[m
+[32m+[m[32m                    i += 2[m
+[32m+[m[32m                    continue[m
+[32m+[m
+[32m+[m[32m            parts = [part.strip() for part in line.split("|") if part.strip()][m
+[32m+[m[32m            if len(parts) >= 4:[m
+[32m+[m[32m                institution = latex_escape(parts[0])[m
+[32m+[m[32m                location = latex_escape(parts[1])[m
+[32m+[m[32m                description = latex_escape(" | ".join(parts[2:-1]))[m
+[32m+[m[32m                duration = latex_escape(parts[-1])[m
+[32m+[m[32m                out.append(f"\\noindent\\textbf{{{institution}}}\\hfill\\textbf{{{duration}}}\\\\")[m
+[32m+[m[32m                out.append(f"\\noindent {description}\\hfill {location}\\\\")[m
+[32m+[m[32m                i += 1[m
+[32m+[m[32m                continue[m
+[32m+[m[32m            if len(parts) == 3:[m
+[32m+[m[32m                institution = latex_escape(parts[0])[m
+[32m+[m[32m                description = latex_escape(parts[1])[m
+[32m+[m[32m                duration = latex_escape(parts[2])[m
+[32m+[m[32m                out.append(f"\\noindent\\textbf{{{institution}}}\\hfill\\textbf{{{duration}}}\\\\")[m
+[32m+[

@@ -1,0 +1,108 @@
+{
+  "total_samples": 7,
+  "passed": 5,
+  "failed": 2,
+  "critical_issues": 2,
+  "major_issues": 2,
+  "results": [
+    {
+      "sample_file": "Bhartendu raj akarsh Resume 2.pdf",
+      "original_ats": 62,
+      "fix_before_ats": 62,
+      "fix_after_ats": 80,
+      "rechecked_ats": 80,
+      "improvement_vs_original": 18,
+      "optimization_ok": true,
+      "issue_count": 0,
+      "issues": []
+    },
+    {
+      "sample_file": "DIANA_DIVYA_JYOTHI_D_PRODUCT_MANAGER (1).pdf",
+      "original_ats": 83,
+      "fix_before_ats": 83,
+      "fix_after_ats": 82,
+      "rechecked_ats": 82,
+      "improvement_vs_original": -1,
+      "optimization_ok": false,
+      "issue_count": 2,
+      "issues": [
+        {
+          "code": "score_regression",
+          "severity": "critical",
+          "detail": "Fix API after_score regressed from 83 to 82."
+        },
+        {
+          "code": "recheck_score_regression",
+          "severity": "major",
+          "detail": "Rechecked ATS score regressed from 83 to 82."
+        }
+      ]
+    },
+    {
+      "sample_file": "experienced-hire-v6.pdf",
+      "original_ats": 20,
+      "fix_before_ats": 20,
+      "fix_after_ats": 41,
+      "rechecked_ats": 41,
+      "improvement_vs_original": 21,
+      "optimization_ok": true,
+      "issue_count": 0,
+      "issues": []
+    },
+    {
+      "sample_file": "Gaurav Kamboj.pdf",
+      "original_ats": 73,
+      "fix_before_ats": 73,
+      "fix_after_ats": 87,
+      "rechecked_ats": 87,
+      "improvement_vs_original": 14,
+      "optimization_ok": true,
+      "issue_count": 0,
+      "issues": []
+    },
+    {
+      "sample_file": "OM_BILAIYA_RESUME (3).pdf",
+      "original_ats": 66,
+      "fix_before_ats": 66,
+      "fix_after_ats": 76,
+      "rechecked_ats": 76,
+      "improvement_vs_original": 10,
+      "optimization_ok": true,
+      "issue_count": 0,
+      "issues": []
+    },
+    {
+      "sample_file": "RUCHI VOHRA Resume (1).pdf",
+      "original_ats": 38,
+      "fix_before_ats": 38,
+      "fix_after_ats": 32,
+      "rechecked_ats": 32,
+      "improvement_vs_original": -6,
+      "optimization_ok": false,
+      "issue_count": 2,
+      "issues": [
+        {
+          "code": "score_regression",
+          "severity": "critical",
+          "detail": "Fix API after_score regressed from 38 to 32."
+        },
+        {
+          "code": "recheck_score_regression",
+          "severity": "major",
+          "detail": "Rechecked ATS score regressed from 38 to 32."
+        }
+      ]
+    },
+    {
+      "sample_file": "SankalpRV2.pdf",
+      "original_ats": 69,
+      "fix_before_ats": 69,
+      "fix_after_ats": 74,
+      "rechecked_ats": 74,
+      "improvement_vs_original": 5,
+      "optimization_ok": true,
+      "issue_count": 0,
+      "issues": []
+    }
+  ]
+}

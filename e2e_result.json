@@ -1,0 +1,812 @@
+{
+  "raw_text": "John Doe\nPROFESSIONAL SUMMARY\nResults-driven Software Engineer with 5+ years of experience building scalable applications using Python, JavaScript, and cloud technologies. Proven track record of\ndelivering high-impact solutions and mentoring junior developers.\nPROFESSIONAL EXPERIENCE\nTech Corp\nSenior Software Engineer | 2021 - Present\n\u2022 Led migration of monolithic application to microservices architecture, reducing latency by 40%\n\u2022 Implemented CI/CD pipeline using GitHub Actions, reducing deployment time from 4 hours to 15 minutes\n\u2022 Mentored 3 junior developers, improving team velocity by 25%\nStartupXYZ\nSoftware Engineer | 2019 - 2021\n\u2022 Developed REST APIs handling 100K+ daily requests using FastAPI and PostgreSQL\n\u2022 Optimized database queries, improving app response time by 60%\n\u2022 Collaborated with product team to deliver 12+ features per sprint\nPROJECT EXPERIENCE\nML Resume Builder\nML Resume Builder\n\u2022 Built intelligent resume analyzer using Gemini API and Python\n\u2022 Implemented validation rules to ensure ATS compliance\n\u2022 Created web UI with Streamlit for easy user interaction\nTechnologies: Python, Streamlit, Google Gemini, PostgreSQL\nReal-time Data Dashboard\nReal-time Data Dashboard\n\u2022 Designed scalable dashboard processing 1M+ events per hour\n\u2022 Reduced query time from 30s to 2s with proper indexing\n\u2022 Deployed using Docker and Kubernetes\nTechnologies: React, Node.js, PostgreSQL, Kubernetes\nEDUCATION\nB.S. Computer Science, State University (2019)\nTECHNICAL SKILLS\nLanguages: Python, JavaScript, TypeScript, SQL\nData: TensorFlow, Scikit-learn, Pandas, NumPy\nViz: Matplotlib, Seaborn, Plotly\nDB: PostgreSQL, MongoDB, Redis\nTools: Git, Docker, Kubernetes, AWS, GCP\nCERTIFICATIONS\n\u2022 AWS Certified Solutions Architect (2022)\n\u2022 Google Cloud Professional Data Engineer (2023)",
+  "sections": {
+    "summary": "John Doe\nPROFESSIONAL SUMMARY\nResults-driven Software Engineer with 5+ years of experience building scalable applications using Python, JavaScript, and cloud technologies. Proven track record of\ndelivering high-impact solutions and mentoring junior developers.",
+    "experience": "Tech Corp\nSenior Software Engineer | 2021 - Present\n\u2022 Led migration of monolithic application to microservices architecture, reducing latency by 40%\n\u2022 Implemented CI/CD pipeline using GitHub Actions, reducing deployment time from 4 hours to 15 minutes\n\u2022 Mentored 3 junior developers, improving team velocity by 25%\nStartupXYZ\nSoftware Engineer | 2019 - 2021\n\u2022 Developed REST APIs handling 100K+ daily requests using FastAPI and PostgreSQL\n\u2022 Optimized database queries, improving app response time by 60%\n\u2022 Collaborated with product team to deliver 12+ features per sprint",
+    "projects": "ML Resume Builder\nML Resume Builder\n\u2022 Built intelligent resume analyzer using Gemini API and Python\n\u2022 Implemented validation rules to ensure ATS compliance\n\u2022 Created web UI with Streamlit for easy user interaction\nTechnologies: Python, Streamlit, Google Gemini, PostgreSQL\nReal-time Data Dashboard\nReal-time Data Dashboard\n\u2022 Designed scalable dashboard processing 1M+ events per hour\n\u2022 Reduced query time from 30s to 2s with proper indexing\n\u2022 Deployed using Docker and Kubernetes\nTechnologies: React, Node.js, PostgreSQL, Kubernetes",
+    "education": "B.S. Computer Science, State University (2019)",
+    "skills": "Languages: Python, JavaScript, TypeScript, SQL\nData: TensorFlow, Scikit-learn, Pandas, NumPy\nViz: Matplotlib, Seaborn, Plotly\nDB: PostgreSQL, MongoDB, Redis\nTools: Git, Docker, Kubernetes, AWS, GCP",
+    "certifications": "\u2022 AWS Certified Solutions Architect (2022)\n\u2022 Google Cloud Professional Data Engineer (2023)"
+  },
+  "entities": {
+    "contact": {
+      "name": "John Doe",
+      "email": null,
+      "phone": null,
+      "linkedin": null,
+      "github": null,
+      "portfolio": null
+    },
+    "skills": {
+      "api design": {
+        "score": 0.77,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.77,
+        "embedding_score": 0.765,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "artificial intelligence": {
+        "score": 0.61,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.61,
+        "embedding_score": 0.61,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "aws": {
+        "score": 1.0,
+        "source": [
+          "certifications",
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 2,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "azure": {
+        "score": 0.56,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.56,
+        "embedding_score": 0.56,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "backend engineering": {
+        "score": 0.0,
+        "source": [],
+        "frequency": 0,
+        "confidence": 0.0,
+        "embedding_score": 0.0,
+        "section_weight": 0.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "ci/cd": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "experience"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.85,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "cloud": {
+        "score": 1.0,
+        "source": [
+          "certifications",
+          "embedding",
+          "summary"
+        ],
+        "frequency": 2,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.65,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "data engineering": {
+        "score": 0.61,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.61,
+        "embedding_score": 0.606,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "data pipelines": {
+        "score": 0.78,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.78,
+        "embedding_score": 0.781,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "deep learning": {
+        "score": 0.0,
+        "source": [],
+        "frequency": 0,
+        "confidence": 0.0,
+        "embedding_score": 0.0,
+        "section_weight": 0.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "devops": {
+        "score": 0.6,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.6,
+        "embedding_score": 0.599,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "docker": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "projects",
+          "skills_section"
+        ],
+        "frequency": 2,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "fastapi": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "experience"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.85,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "feature engineering": {
+        "score": 0.73,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.73,
+        "embedding_score": 0.73,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "gcp": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "javascript": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section",
+          "summary"
+        ],
+        "frequency": 2,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "jquery": {
+        "score": 0.55,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.55,
+        "embedding_score": 0.673,
+        "section_weight": 0.5,
+        "penalty": 0.12,
+        "penalty_reasons": [
+          "outdated_or_low_relevance"
+        ],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "kubernetes": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "projects",
+          "skills_section"
+        ],
+        "frequency": 3,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "machine learning": {
+        "score": 0.0,
+        "source": [],
+        "frequency": 0,
+        "confidence": 0.0,
+        "embedding_score": 0.0,
+        "section_weight": 0.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "microservices": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "experience"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.85,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "mongodb": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "mysql": {
+        "score": 0.69,
+        "source": [
+          "embedding"
+        ],
+        "frequency": 0,
+        "confidence": 0.69,
+        "embedding_score": 0.687,
+        "section_weight": 0.5,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "node.js": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "projects"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.75,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "numpy": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "pandas": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "postgresql": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "experience",
+          "projects",
+          "skills_section"
+        ],
+        "frequency": 4,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "python": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "projects",
+          "skills_section",
+          "summary"
+        ],
+        "frequency": 4,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "react": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "projects"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.75,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "redis": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "rest": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "experience"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 0.85,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "scikit-learn": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "sql": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "tensorflow": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      },
+      "typescript": {
+        "score": 1.0,
+        "source": [
+          "embedding",
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 1.0,
+        "embedding_score": 1.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.5,
+          "frequency": 0.3,
+          "section": 0.2
+        }
+      }
+    },
+    "skill_names": [
+      "api design",
+      "artificial intelligence",
+      "aws",
+      "azure",
+      "backend engineering",
+      "ci/cd",
+      "cloud",
+      "data engineering",
+      "data pipelines",
+      "deep learning",
+      "devops",
+      "docker",
+      "fastapi",
+      "feature engineering",
+      "gcp",
+      "javascript",
+      "jquery",
+      "kubernetes",
+      "machine learning",
+      "microservices",
+      "mongodb",
+      "mysql",
+      "node.js",
+      "numpy",
+      "pandas",
+      "postgresql",
+      "python",
+      "react",
+      "redis",
+      "rest",
+      "scikit-learn",
+      "sql",
+      "tensorflow",
+      "typescript"
+    ],
+    "education": [
+      {
+        "text": "B.S. Computer Science, State University (2019) | 2019",
+        "degree": null,
+        "institution": "B.S. Computer Science, State University (2019)",
+        "year": "2019"
+      }
+    ],
+    "experience": [
+      {
+        "header": "Senior Software Engineer | Tech Corp",
+        "role": "Senior Software Engineer",
+        "company": "Tech Corp",
+        "duration": "2021 - Present",
+        "bullets": [
+          "\u2022 Led migration of monolithic application to microservices architecture, reducing latency by 40%",
+          "\u2022 Implemented CI/CD pipeline using GitHub Actions, reducing deployment time from 4 hours to 15 minutes",
+          "\u2022 Mentored 3 junior developers, improving team velocity by 25%"
+        ],
+        "years": [
+          "2021"
+        ],
+        "date_ranges": [
+          [
+            "2021",
+            "Present"
+          ]
+        ],
+        "skills_inferred": [
+          "ci/cd"
+        ],
+        "link": null
+      },
+      {
+        "header": "Software Engineer | StartupXYZ",
+        "role": "Software Engineer",
+        "company": "StartupXYZ",
+        "duration": "2019 - 2021",
+        "bullets": [
+          "\u2022 Developed REST APIs handling 100K+ daily requests using FastAPI and PostgreSQL",
+          "\u2022 Optimized database queries, improving app response time by 60%",
+          "\u2022 Collaborated with product team to deliver 12+ features per sprint"
+        ],
+        "years": [
+          "2019",
+          "2021"
+        ],
+        "date_ranges": [
+          [
+            "2019",
+            "2021"
+          ]
+        ],
+        "skills_inferred": [
+          "fastapi",
+          "postgresql",
+          "rest"
+        ],
+        "link": null
+      }
+    ],
+    "projects": [
+      {
+        "text": "ML Resume Builder ML Resume Builder",
+        "bullets": [
+          "Built intelligent resume analyzer using Gemini API and Python",
+          "Implemented validation rules to ensure ATS compliance",
+          "Created web UI with Streamlit for easy user interaction"
+        ],
+        "link": null
+      },
+      {
+        "text": "Technologies: Python, Streamlit, Google Gemini, PostgreSQL Real-time Data Dashboard Real-time Data Dashboard",
+        "bullets": [
+          "Designed scalable dashboard processing 1M+ events per hour",
+          "Reduced query time from 30s to 2s with proper indexing",
+          "Deployed using Docker and Kubernetes"
+        ],
+        "link": null
+      },
+      {
+        "text": "Technologies: React, Node.js, PostgreSQL, Kubernetes",
+        "bullets": [],
+        "link": null
+      }
+    ],
+    "certifications": [
+      "\u2022 AWS Certified Solutions Architect (2022)",
+      "\u2022 Google Cloud Professional Data Engineer (2023)"
+    ],
+    "keywords": [
+      "time",
+      "using",
+      "data",
+      "engineer",
+      "postgresql",
+      "python",
+      "dashboard",
+      "experience",
+      "kubernetes",
+      "professional",
+      "resume",
+      "software",
+      "software engineer",
+      "technologies",
+      "2019",
+      "2021",
+      "aws",
+      "builder",
+      "cloud",
+      "data dashboard",
+      "developers",
+      "docker",
+      "docker kubernetes",
+      "gemini",
+      "google"
+    ],
+    "total_experience_years": 5
+  },
+  "metadata": {
+    "parsing_version": "1.3.0",
+    "word_count": 238,
+    "section_count": 6,
+    "skill_count": 34,
+    "experience_item_count": 2,
+    "estimated_experience_years": 5,
+    "estimated_seniority": "mid",
+    "completeness_score": 0.65,
+    "parsing_confidence": 0.77,
+    "section_confidence": 0.617,
+    "section_weights": {
+      "experience": 0.4,
+      "skills": 0.3,
+      "education": 0.2,
+      "summary": 0.1
+    },
+    "quality_warnings": [
+      "Email not detected."
+    ],
+    "pipeline": "layout_aware",
+    "section_confidence_detail": {
+      "summary": 0.2,
+      "experience": 0.6,
+      "projects": 0.85,
+      "education": 0.7,
+      "skills": 0.65,
+      "certifications": 0.7
+    }
+  }
+}

@@ -1,0 +1,322 @@
+name: Test Branch Semantic CI/CD
+
+on:
+  push:
+    branches:
+      - cicd_branch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cicd-branch-deploy
+  cancel-in-progress: true
+
+jobs:
+  commit-gate:
+    name: Check commit message eligibility
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.gate.outputs.should_run }}
+    steps:
+      - name: Evaluate trigger eligibility
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Deployment gate"
+              echo ""
+              echo "- Trigger: manual workflow dispatch"
+              echo "- Result: allowed"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          commit_messages="$(jq -r '.commits[].message // empty' "$GITHUB_EVENT_PATH")"
+          if [ -z "$commit_messages" ]; then
+            commit_messages="$(jq -r '.head_commit.message // empty' "$GITHUB_EVENT_PATH")"
+          fi
+
+          should_run="false"
+          if printf '%s\n' "$commit_messages" | grep -Eq '(^|\n)(feat|fix)(\([^)]+\))?(!)?:|BREAKING CHANGE'; then
+            should_run="true"
+          fi
+
+          echo "should_run=${should_run}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Deployment gate"
+            echo ""
+            echo "- Trigger: push to \`${GITHUB_REF_NAME}\`"
+            echo "- Allowed commit types: \`feat\`, \`fix\`, breaking changes"
+            echo "- Result: ${should_run}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  prepare-version:
+    name: Prepare semantic version
+    runs-on: ubuntu-latest
+    needs: commit-gate
+    if: needs.commit-gate.outputs.should_run == 'true'
+    outputs:
+      semantic_version: ${{ steps.version.outputs.semantic_version }}
+      backend_image_tag: ${{ steps.version.outputs.backend_image_tag }}
+      frontend_image_tag: ${{ steps.version.outputs.frontend_image_tag }}
+      short_sha: ${{ steps.version.outputs.short_sha }}
+      bump: ${{ steps.version.outputs.bump }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute semantic pre-release version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          latest_tag="$(git tag -l 'v*' --sort=-version:refname | head -n 1)"
+          if [ -z "$latest_tag" ]; then
+            latest_tag="v0.0.0"
+            commit_messages="$(git log --format=%B)"
+          else
+            commit_messages="$(git log --format=%B "${latest_tag}..HEAD")"
+            if [ -z "$commit_messages" ]; then
+              commit_messages="$(git log -1 --format=%B HEAD)"
+            fi
+          fi
+
+          version="${latest_tag#v}"
+          IFS='.' read -r major minor patch <<< "$version"
+
+          bump="patch"
+          if printf '%s\n' "$commit_messages" | grep -Eq 'BREAKING CHANGE|^[^[:space:]]+(\([^)]+\))?!:'; then
+            bump="major"
+          elif printf '%s\n' "$commit_messages" | grep -Eq '^feat(\([^)]+\))?:'; then
+            bump="minor"
+          fi
+
+          case "$bump" in
+            major)
+              major=$((major + 1))
+              minor=0
+              patch=0
+              ;;
+            minor)
+              minor=$((minor + 1))
+              patch=0
+              ;;
+            patch)
+              patch=$((patch + 1))
+              ;;
+          esac
+
+          base_version="${major}.${minor}.${patch}"
+          semantic_version="${base_version}-test.${GITHUB_RUN_NUMBER}"
+          short_sha="$(git rev-parse --short HEAD)"
+
+          echo "semantic_version=${semantic_version}" >> "$GITHUB_OUTPUT"
+          echo "backend_image_tag=backend-${semantic_version}" >> "$GITHUB_OUTPUT"
+          echo "frontend_image_tag=frontend-${semantic_version}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "bump=${bump}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Release metadata"
+            echo ""
+            echo "- Previous tag: ${latest_tag}"
+            echo "- Bump type: ${bump}"
+            echo "- Semantic version: ${semantic_version}"
+            echo "- Commit: ${short_sha}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build-and-push:
+    name: Build and push images
+    runs-on: ubuntu-latest
+    needs:
+      - commit-gate
+      - prepare-version
+    if: needs.commit-gate.outputs.should_run == 'true'
+    outputs:
+      backend_image: ${{ steps.images.outputs.backend_image }}
+      frontend_image: ${{ steps.images.outputs.frontend_image }}
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      BACKEND_REPOSITORY: ${{ vars.AWS_ECR_BACKEND_REPOSITORY }}
+      FRONTEND_REPOSITORY: ${{ vars.AWS_ECR_FRONTEND_REPOSITORY }}
+      BACKEND_IMAGE_TAG: ${{ needs.prepare-version.outputs.backend_image_tag }}
+      FRONTEND_IMAGE_TAG: ${{ needs.prepare-version.outputs.frontend_image_tag }}
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      VITE_API_TIMEOUT_MS: ${{ vars.VITE_API_TIMEOUT_MS }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: github-actions-cicd-branch-deploy
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push backend and frontend images
+        id: images
+        shell: bash
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+
+          backend_image="${ECR_REGISTRY}/${BACKEND_REPOSITORY}:${BACKEND_IMAGE_TAG}"
+          frontend_image="${ECR_REGISTRY}/${FRONTEND_REPOSITORY}:${FRONTEND_IMAGE_TAG}"
+
+          docker build -f Dockerfile -t "${backend_image}" .
+          docker push "${backend_image}"
+
+          docker build \
+            -f frontend/Dockerfile \
+            --build-arg VITE_API_BASE_URL="${VITE_API_BASE_URL-}" \
+            --build-arg VITE_API_TIMEOUT_MS="${VITE_API_TIMEOUT_MS:-120000}" \
+            -t "${frontend_image}" \
+            frontend
+          docker push "${frontend_image}"
+
+          echo "backend_image=${backend_image}" >> "$GITHUB_OUTPUT"
+          echo "frontend_image=${frontend_image}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Published images"
+            echo ""
+            echo "- Backend: \`${backend_image}\`"
+            echo "- Frontend: \`${frontend_image}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to ECS
+    runs-on: ubuntu-latest
+    needs:
+      - commit-gate
+      - prepare-version
+      - build-and-push
+    if: needs.commit-gate.outputs.should_run == 'true'
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECS_BACKEND_CLUSTER: ${{ vars.ECS_BACKEND_CLUSTER }}
+      ECS_BACKEND_SERVICE: ${{ vars.ECS_BACKEND_SERVICE }}
+      ECS_BACKEND_TASK_FAMILY: ${{ vars.ECS_BACKEND_TASK_FAMILY }}
+      ECS_FRONTEND_CLUSTER: ${{ vars.ECS_FRONTEND_CLUSTER }}
+      ECS_FRONTEND_SERVICE: ${{ vars.ECS_FRONTEND_SERVICE }}
+      ECS_FRONTEND_TASK_FAMILY: ${{ vars.ECS_FRONTEND_TASK_FAMILY }}
+      BACKEND_IMAGE: ${{ needs.build-and-push.outputs.backend_image }}
+      FRONTEND_IMAGE: ${{ needs.build-and-push.outputs.frontend_image }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: github-actions-cicd-branch-deploy
+
+      - name: Download current backend task definition
+        shell: bash
+        run: |
+          set -euo pipefail
+          aws ecs describe-task-definition \
+            --task-definition "${ECS_BACKEND_TASK_FAMILY}" \
+            --query taskDefinition > backend-task-definition.json
+
+      - name: Clean backend task definition
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq 'del(
+            .taskDefinitionArn,
+            .revision,
+            .status,
+            .requiresAttributes,
+            .compatibilities,
+            .registeredAt,
+            .registeredBy
+          )' backend-task-definition.json > backend-task-definition.cleaned.json
+
+      - name: Render backend task definition
+        id: backend-task
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: backend-task-definition.cleaned.json
+          container-name: resume-agent-api
+          image: ${{ env.BACKEND_IMAGE }}
+
+      - name: Deploy backend service
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.backend-task.outputs.task-definition }}
+          cluster: ${{ env.ECS_BACKEND_CLUSTER }}
+          service: ${{ env.ECS_BACKEND_SERVICE }}
+          wait-for-service-stability: true
+          wait-max-delay-seconds: 15
+
+      - name: Download current frontend task definition
+        shell: bash
+        run: |
+          set -euo pipefail
+          aws ecs describe-task-definition \
+            --task-definition "${ECS_FRONTEND_TASK_FAMILY}" \
+            --query taskDefinition > frontend-task-definition.json
+
+      - name: Clean frontend task definition
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq 'del(
+            .taskDefinitionArn,
+            .revision,
+            .status,
+            .requiresAttributes,
+            .compatibilities,
+            .registeredAt,
+            .registeredBy
+          )' frontend-task-definition.json > frontend-task-definition.cleaned.json
+
+      - name: Render frontend task definition
+        id: frontend-task
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: frontend-task-definition.cleaned.json
+          container-name: resume-agent-frontend
+          image: ${{ env.FRONTEND_IMAGE }}
+
+      - name: Deploy frontend service
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.frontend-task.outputs.task-definition }}
+          cluster: ${{ env.ECS_FRONTEND_CLUSTER }}
+          service: ${{ env.ECS_FRONTEND_SERVICE }}
+          wait-for-service-stability: true
+          wait-max-delay-seconds: 15
+
+      - name: Publish deployment summary
+        shell: bash
+        run: |
+          {
+            echo "### ECS deployment complete"
+            echo ""
+            echo "- Semantic version: \`${{ needs.prepare-version.outputs.semantic_version }}\`"
+            echo "- Backend cluster/service: \`${ECS_BACKEND_CLUSTER}\` / \`${ECS_BACKEND_SERVICE}\`"
+            echo "- Frontend cluster/service: \`${ECS_FRONTEND_CLUSTER}\` / \`${ECS_FRONTEND_SERVICE}\`"
+            echo "- Backend image: \`${BACKEND_IMAGE}\`"
+            echo "- Frontend image: \`${FRONTEND_IMAGE}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

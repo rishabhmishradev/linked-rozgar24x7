@@ -1,0 +1,25 @@
+{
+  "sample": "experienced-hire-v6.pdf",
+  "original_ats": 37,
+  "fix_before": 37,
+  "fix_after": 36,
+  "original_sections": [
+    "unclassified",
+    "experience",
+    "education",
+    "contact"
+  ],
+  "optimized_sections": [
+    "unclassified",
+    "experience",
+    "projects",
+    "education",
+    "skills",
+    "contact"
+  ],
+  "original_exp": 1,
+  "optimized_exp": 3,
+  "original_skills": 0,
+  "optimized_skills": 0,
+  "optimized_preview": "First Last\nfirst.last@resumeworded.com\n\nEXPERIENCE\nResume Worded & Co. | Senior Analyst, Business Development & Operations | Oct 2017 - Present\n- Orchestrated a cross-functional team of 10 professionals across 3 regional offices, aligning business development, data analysis, and marketing objectives to meet quarterly targets.\n- Spearheaded the launch of the Miami office, recruiting 10 new staff members and driving a 200% revenue increase within nine months, contributing 20% to total firm revenue.\n- Developed and implemented a comprehensive peer-mentoring program for 25 incoming analysts, successfully reducing new hire onboarding time by 50%.\n- Directed a digital transformation initiative by deploying an electronic booking system, resulting in a 30% reduction in labor costs and a 10% decrease in overall office overhead.\nInstamake | Associate Product Manager | Jun 2015 - Oct 2017\n- Executed a strategic pricing restructure by shifting to a value-based model, which increased average sale value by 35% and improved profit margins by 12%.\n- Achieved an accelerated promotion to Associate Product Manager within 12 months, performing 1 year ahead of the standard career trajectory.\n- Optimize"
+}

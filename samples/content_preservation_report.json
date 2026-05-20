@@ -1,0 +1,239 @@
+{
+  "Bhartendu raj akarsh Resume 2.pdf": {
+    "file": "Bhartendu raj akarsh Resume 2.pdf",
+    "checks": [
+      {
+        "aspect": "Candidate Name",
+        "parsed": "Bhartendu Raj Akrash",
+        "in_output": "Bhartendu Raj Akrash",
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Top Skills (3 sampled)",
+        "parsed": [
+          "artificial intelligence",
+          "aws",
+          "cloud"
+        ],
+        "preserved_count": 2,
+        "status": "PRESERVED: 2/3"
+      },
+      {
+        "aspect": "Education (First Entry)",
+        "parsed": "Vellore Institute of Technology - Bachelor of Technology,Computer Science(Education Technology)",
+        "institution_found": true,
+        "degree_found": false,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Section Structure",
+        "parsed_sections": [
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "output_sections": [
+          "EXPERIENCE",
+          "PROJECTS",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "status": "INTACT"
+      }
+    ]
+  },
+  "DIANA_DIVYA_JYOTHI_D_PRODUCT_MANAGER (1).pdf": {
+    "file": "DIANA_DIVYA_JYOTHI_D_PRODUCT_MANAGER (1).pdf",
+    "checks": [
+      {
+        "aspect": "Candidate Name",
+        "parsed": "DIANA DIVYA JYOTHI D",
+        "in_output": "DIANA DIVYA JYOTHI D",
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Experience (First Entry)",
+        "parsed": "OCBC Bank, Singapore - Assistant Vice President",
+        "role_in_output": true,
+        "company_in_output": true,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Experience Bullet (sample)",
+        "parsed": "Owned end-to-end delivery for 4+ initiatives/quarter, aligni",
+        "in_output": false,
+        "status": "REWORDED/OPTIMIZED"
+      },
+      {
+        "aspect": "Top Skills (3 sampled)",
+        "parsed": [
+          "azure",
+          "devops",
+          "sql"
+        ],
+        "preserved_count": 3,
+        "status": "PRESERVED: 3/3"
+      },
+      {
+        "aspect": "Education (First Entry)",
+        "parsed": "Indian School of Business (ISB) Mumbai, India - Indian School of Business (ISB) Mumbai, India",
+        "institution_found": true,
+        "degree_found": true,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Section Structure",
+        "parsed_sections": [
+          "EXPERIENCE",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "output_sections": [
+          "EXPERIENCE",
+          "PROJECTS",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "status": "INTACT"
+      }
+    ]
+  },
+  "experienced-hire-v6.pdf": {
+    "file": "experienced-hire-v6.pdf",
+    "checks": [
+      {
+        "aspect": "Candidate Name",
+        "parsed": "First Last",
+        "in_output": "First Last",
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Experience (First Entry)",
+        "parsed": "Business Development & Operations - Resume Worded & Co.",
+        "role_in_output": true,
+        "company_in_output": true,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Education (First Entry)",
+        "parsed": "Resume Worded Business School - Master of Business Administration Candidate; Major in Business Analytics",
+        "institution_found": true,
+        "degree_found": false,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Section Structure",
+        "parsed_sections": [
+          "EXPERIENCE",
+          "EDUCATION"
+        ],
+        "output_sections": [
+          "EXPERIENCE",
+          "PROJECTS",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "status": "INTACT"
+      }
+    ]
+  },
+  "Gaurav Kamboj.pdf": {
+    "file": "Gaurav Kamboj.pdf",
+    "checks": [
+      {
+        "aspect": "Candidate Name",
+        "parsed": "Gaurav Kamboj",
+        "in_output": "Gaurav Kamboj",
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Experience (First Entry)",
+        "parsed": "Founder & Principal Data Scientist - Lovush Enterprises",
+        "role_in_output": true,
+        "company_in_output": true,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Top Skills (3 sampled)",
+        "parsed": [
+          "data engineering",
+          "etl",
+          "machine learning"
+        ],
+        "preserved_count": 3,
+        "status": "PRESERVED: 3/3"
+      },
+      {
+        "aspect": "Education (First Entry)",
+        "parsed": "Mccombs School of Business, The University of Texas at Austin - None",
+        "institution_found": false,
+        "degree_found": false,
+        "status": "MISSING"
+      },
+      {
+        "aspect": "Section Structure",
+        "parsed_sections": [
+          "EXPERIENCE",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "output_sections": [
+          "EXPERIENCE",
+          "PROJECTS",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "status": "INTACT"
+      }
+    ]
+  },
+  "OM_BILAIYA_RESUME (3).pdf": {
+    "file": "OM_BILAIYA_RESUME (3).pdf",
+    "checks": [
+      {
+        "aspect": "Candidate Name",
+        "parsed": "Om Bilaiya",
+        "in_output": "Om Bilaiya",
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Experience (First Entry)",
+        "parsed": " - Business Analyst",
+        "role_in_output": true,
+        "company_in_output": false,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Top Skills (3 sampled)",
+        "parsed": [
+          "artificial intelligence",
+          "aws",
+          "c++"
+        ],
+        "preserved_count": 3,
+        "status": "PRESERVED: 3/3"
+      },
+      {
+        "aspect": "Education (First Entry)",
+        "parsed": "Co-Founder & Chairperson - None",
+        "institution_found": true,
+        "degree_found": false,
+        "status": "PRESERVED"
+      },
+      {
+        "aspect": "Section Structure",
+        "parsed_sections": [
+          "EXPERIENCE",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "output_sections": [
+          "EXPERIENCE",
+          "PROJECTS",
+          "SKILLS",
+          "EDUCATION"
+        ],
+        "status": "INTACT"
+      }
+    ]
+  }
+}

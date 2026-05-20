@@ -1,0 +1,80 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-builder-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONUNBUFFERED: 1
+      PORT: 8000
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-30}
+      RESUME_EMBEDDINGS_ENABLED: ${RESUME_EMBEDDINGS_ENABLED:-false}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      ATS_MAX_UPLOAD_MB: ${ATS_MAX_UPLOAD_MB:-10}
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-local}
+      ENGAGEMENT_METRICS_ENABLED: ${ENGAGEMENT_METRICS_ENABLED:-false}
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    command: >
+      bash -c "uvicorn app.api_server:app --host 0.0.0.0 --port 8000 --reload"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - resume-builder-network
+
+  frontend:
+    image: node:18-alpine
+    container_name: resume-builder-frontend
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+      VITE_API_TIMEOUT_MS: ${VITE_API_TIMEOUT_MS:-120000}
+      VITE_BACKEND_PROXY_TARGET: ${VITE_BACKEND_PROXY_TARGET:-http://localhost:8000}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0"]
+    depends_on:
+      - backend
+    networks:
+      - resume-builder-network
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-builder-streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONUNBUFFERED: 1
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-30}
+      RESUME_EMBEDDINGS_ENABLED: ${RESUME_EMBEDDINGS_ENABLED:-false}
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    command: >
+      bash -c "streamlit run app/web_app.py --server.port=8501 --server.address=0.0.0.0"
+    depends_on:
+      - backend
+    networks:
+      - resume-builder-network
+
+networks:
+  resume-builder-network:
+    driver: bridge

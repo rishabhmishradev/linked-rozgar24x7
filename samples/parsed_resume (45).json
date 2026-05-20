@@ -1,0 +1,616 @@
+{
+  "raw_text": "Om Bilaiya India | ombilaiya01@gmail.com | linkedin.com/in/ombilaiya |\ngithub.com/Ombilaiya01\nSUMMARY\nAnalytical Computer Science student at VIT Bhopal specializing in E-commerce Technology\nand Data Analytics. Proficient in Python, SQL, and Data Visualization tools including Tableau\nand Power BI. Seeking a Data Analyst role to leverage expertise in AI/ML and statistical\nreporting to deliver actionable business insights.\nEXPERIENCE\nBusiness Analyst | Shwetansh Welfare and Educational Trust | 02/2025 \u2013 04/2026\n\uf0b7\nAnalyzed business data for welfare programs using Excel and SQL , identifying key\nperformance trends for a 15% increase in operational efficiency.\n\uf0b7\nBuilt dashboards and reports in Tableau to visualize trust outreach, managing data for\n10+ remote educational initiatives.\n\uf0b7\nCommunicated actionable insights to stakeholders by synthesizing complex datasets\ninto weekly performance summaries.\nEvent Management Head | ANTERIX Club, VIT Bhopal | 01/2024 \u2013 04/2026\n\uf0b7\nManaged a dataset of 500+ student participants, utilizing Statistics to predict event\nturnout with 90% accuracy.\n\uf0b7\nOptimized reporting workflows by migrating registration data from legacy systems to a\ncentralized SQL database , reducing manual errors by 25%.\n\uf0b7\nLed data-driven planning for club activities, utilizing Data Visualization to present\nengagement metrics to college administration.\nCo-Founder & Chairperson | VITera Club, VIT Bhopal | 01/2024 \u2013 01/2025\n\uf0b7\nDeveloped a growth strategy based on user engagement data, scaling club membership\nto 100+ members within the first 6 months.\n\uf0b7\nImplemented a tracking system for club milestones, using Excel to monitor budget\nallocation and resource utilization.\n\uf0b7\nDesigned reporting structures for internal teams to ensure 100% transparency in project\nlifecycle management.\nPROJECTS\nImpact of Generative AI on E-Commerce (IEEE Publication) | 01/2026 \u2013 04/2026\n\uf0b7\nConducted a systematic review of 50 research papers, analyzing Python-based LLM\napplications to identify automation trends in e-commerce.\n\uf0b7\nAnalyzed business data regarding hallucination rates and data privacy bias to provide\nstrategic recommendations for AI integration.\nHostel Management & Event Registration Platforms | 08/2024 \u2013 03/2025\n\uf0b7\nBuilt a role-based system with SQL-backed dashboards, managing real-time data for\n200+ campus residents and users.\n\uf0b7\nIntegrated a secure QR payment flow , reducing fraudulent registrations by 100%\nthrough automated verification logic.\nSKILLS\n\uf0b7\nTechnical Skills: Python, SQL, Excel, Tableau, Power BI, C++, Java, Git/GitHub, AWS.\n\uf0b7\nData Analytics: Statistics, Data Visualization, Reporting, Data Preprocessing, Feature\nEngineering, Model Evaluation.\n\uf0b7\nDeveloper Tools: DBMS, OOP, Computer Networks, Operating Systems, MATLAB.\nEDUCATION\n\uf0b7\nBachelor of Technology: Computer Science Engineering (E-Commerce), VIT Bhopal |\n08/2023 \u2013 05/2027\n\uf0b7\nCredit-Linked Program: Artificial Intelligence & Machine Learning, IIT Guwahati |\n2024\nCERTIFICATIONS\n\uf0b7\nAWS Solutions Architecture Job Simulation, Fourage\n\uf0b7\nDeep Learning , NPTEL\n\uf0b7\nPython Essentials and Fundamentals of AI and ML, VITyarthi",
+  "sections": {
+    "summary": "Om Bilaiya India | ombilaiya01@gmail.com | linkedin.com/in/ombilaiya |\ngithub.com/Ombilaiya01\nSUMMARY\nAnalytical Computer Science student at VIT Bhopal specializing in E-commerce Technology\nand Data Analytics. Proficient in Python, SQL, and Data Visualization tools including Tableau\nand Power BI. Seeking a Data Analyst role to leverage expertise in AI/ML and statistical\nreporting to deliver actionable business insights.",
+    "experience": "Business Analyst | Shwetansh Welfare and Educational Trust | 02/2025 \u2013 04/2026\nAnalyzed business data for welfare programs using Excel and SQL , identifying key\n\uf0b7\nperformance trends for a 15% increase in operational efficiency.\nBuilt dashboards and reports in Tableau to visualize trust outreach, managing data for\n\uf0b7\n10+ remote educational initiatives.\nCommunicated actionable insights to stakeholders by synthesizing complex datasets\n\uf0b7\ninto weekly performance summaries.\nEvent Management Head | ANTERIX Club, VIT Bhopal | 01/2024 \u2013 04/2026\nManaged a dataset of 500+ student participants, utilizing Statistics to predict event\n\uf0b7\nturnout with 90% accuracy.\nOptimized reporting workflows by migrating registration data from legacy systems to a\n\uf0b7\ncentralized SQL database , reducing manual errors by 25%.\nLed data-driven planning for club activities, utilizing Data Visualization to present\n\uf0b7\nengagement metrics to college administration.\nCo-Founder & Chairperson | VITera Club, VIT Bhopal | 01/2024 \u2013 01/2025\nDeveloped a growth strategy based on user engagement data, scaling club membership\n\uf0b7\nto 100+ members within the first 6 months.\nImplemented a tracking system for club milestones, using Excel to monitor budget\n\uf0b7\nallocation and resource utilization.\nDesigned reporting structures for internal teams to ensure 100% transparency in project\n\uf0b7\nlifecycle management.",
+    "projects": "Impact of Generative AI on E-Commerce (IEEE Publication) | 01/2026 \u2013 04/2026\nConducted a systematic review of 50 research papers, analyzing Python-based LLM\n\uf0b7\napplications to identify automation trends in e-commerce.\nAnalyzed business data regarding hallucination rates and data privacy bias to provide\n\uf0b7\nstrategic recommendations for AI integration.\nHostel Management & Event Registration Platforms | 08/2024 \u2013 03/2025\nBuilt a role-based system with SQL-backed dashboards, managing real-time data for\n\uf0b7\n200+ campus residents and users.\nIntegrated a secure QR payment flow , reducing fraudulent registrations by 100%\n\uf0b7\nthrough automated verification logic.",
+    "skills": "Technical Skills: Python, SQL, Excel, Tableau, Power BI, C++, Java, Git/GitHub, AWS.\n\uf0b7\nData Analytics: Statistics, Data Visualization, Reporting, Data Preprocessing, Feature\n\uf0b7\nEngineering, Model Evaluation.\nDeveloper Tools: DBMS, OOP, Computer Networks, Operating Systems, MATLAB.\n\uf0b7",
+    "education": "Bachelor of Technology: Computer Science Engineering (E-Commerce), VIT Bhopal |\n\uf0b7\n08/2023 \u2013 05/2027\nCredit-Linked Program: Artificial Intelligence & Machine Learning, IIT Guwahati |\n\uf0b7\n2024",
+    "certifications": "AWS Solutions Architecture Job Simulation, Fourage\n\uf0b7\nDeep Learning , NPTEL\n\uf0b7\nPython Essentials and Fundamentals of AI and ML, VITyarthi\n\uf0b7"
+  },
+  "entities": {
+    "contact": {
+      "name": "github.com/Ombilaiya01",
+      "email": "ombilaiya01@gmail.com",
+      "phone": null,
+      "linkedin": "linkedin.com/in/ombilaiya",
+      "github": "github.com/Ombilaiya01",
+      "portfolio": "https://www.google.com/search?q=https://linkedin.com/in/ombilaiya&authuser=1"
+    },
+    "skills": {
+      "artificial intelligence": {
+        "score": 0.14,
+        "source": [
+          "education"
+        ],
+        "frequency": 1,
+        "confidence": 0.14,
+        "embedding_score": 0.0,
+        "section_weight": 0.45,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "aws": {
+        "score": 0.3,
+        "source": [
+          "certifications",
+          "skills_section"
+        ],
+        "frequency": 2,
+        "confidence": 0.3,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "c++": {
+        "score": 0.0,
+        "source": [],
+        "frequency": 0,
+        "confidence": 0.0,
+        "embedding_score": 0.0,
+        "section_weight": 0.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "deep learning": {
+        "score": 0.1,
+        "source": [
+          "certifications"
+        ],
+        "frequency": 1,
+        "confidence": 0.1,
+        "embedding_score": 0.0,
+        "section_weight": 0.35,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "java": {
+        "score": 0.3,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.3,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "machine learning": {
+        "score": 0.14,
+        "source": [
+          "education"
+        ],
+        "frequency": 1,
+        "confidence": 0.14,
+        "embedding_score": 0.0,
+        "section_weight": 0.45,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "python": {
+        "score": 0.32,
+        "source": [
+          "certifications",
+          "projects",
+          "skills_section",
+          "summary"
+        ],
+        "frequency": 4,
+        "confidence": 0.32,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "sql": {
+        "score": 0.35,
+        "source": [
+          "experience",
+          "projects",
+          "skills_section",
+          "summary"
+        ],
+        "frequency": 5,
+        "confidence": 0.35,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.65,
+          "frequency": 0.15,
+          "section": 0.2
+        }
+      },
+      "oop": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "aws. \uf0b7": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 0,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "data preprocessing": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "matlab. \uf0b7": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 0,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "operating systems": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "developer tools: dbms": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "model evaluation": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "power bi": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 2,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "git/github": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "reporting": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 4,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "technical skills: python": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "feature \uf0b7 engineering": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 0,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "tableau": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 3,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "data visualization": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 3,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "data analytics: statistics": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "excel": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 3,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      },
+      "computer networks": {
+        "score": 0.72,
+        "source": [
+          "skills_section"
+        ],
+        "frequency": 1,
+        "confidence": 0.8,
+        "embedding_score": 0.0,
+        "section_weight": 1.0,
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "weights": {
+          "embedding": 0.0,
+          "frequency": 0.0,
+          "section": 1.0
+        }
+      }
+    },
+    "skill_names": [
+      "artificial intelligence",
+      "aws",
+      "aws. \uf0b7",
+      "c++",
+      "computer networks",
+      "data analytics: statistics",
+      "data preprocessing",
+      "data visualization",
+      "deep learning",
+      "developer tools: dbms",
+      "excel",
+      "feature \uf0b7 engineering",
+      "git/github",
+      "java",
+      "machine learning",
+      "matlab. \uf0b7",
+      "model evaluation",
+      "oop",
+      "operating systems",
+      "power bi",
+      "python",
+      "reporting",
+      "sql",
+      "tableau",
+      "technical skills: python"
+    ],
+    "education": [
+      {
+        "text": "\uf0b7 | Bachelor of Technology: Computer Science Engineering (E-Commerce), VIT Bhopal | 2027",
+        "degree": "Bachelor of Technology: Computer Science Engineering (E-Commerce), VIT Bhopal",
+        "institution": "\uf0b7",
+        "year": "2027"
+      },
+      {
+        "text": "Credit-Linked Program: Artificial Intelligence & Machine Learning, IIT Guwahati | \uf0b7 | 2024",
+        "degree": "\uf0b7",
+        "institution": "Credit-Linked Program: Artificial Intelligence & Machine Learning, IIT Guwahati",
+        "year": "2024"
+      }
+    ],
+    "experience": [
+      {
+        "header": "Business Analyst | Shwetansh Welfare and Educational Trust",
+        "role": "Business Analyst",
+        "company": "Shwetansh Welfare and Educational Trust",
+        "duration": "02/2025 - 04/2026",
+        "start_date": "02/2025",
+        "end_date": "04/2026",
+        "bullets": [],
+        "years": [
+          "2025",
+          "2026"
+        ],
+        "date_ranges": [],
+        "skills_inferred": [],
+        "link": null
+      },
+      {
+        "header": "Event Management Head | ANTERIX Club, VIT Bhopal",
+        "role": "Event Management Head",
+        "company": "ANTERIX Club, VIT Bhopal",
+        "duration": "01/2024 - 04/2026",
+        "start_date": "01/2024",
+        "end_date": "04/2026",
+        "bullets": [],
+        "years": [
+          "2024",
+          "2026"
+        ],
+        "date_ranges": [],
+        "skills_inferred": [],
+        "link": null
+      },
+      {
+        "header": "Co-Founder & Chairperson | VITera Club, VIT Bhopal",
+        "role": "Co-Founder & Chairperson",
+        "company": "VITera Club, VIT Bhopal",
+        "duration": "01/2024 - 01/2025",
+        "start_date": "01/2024",
+        "end_date": "01/2025",
+        "bullets": [],
+        "years": [
+          "2024",
+          "2025"
+        ],
+        "date_ranges": [],
+        "skills_inferred": [],
+        "link": null
+      }
+    ],
+    "projects": [
+      {
+        "text": "Impact of Generative AI on E-Commerce (IEEE Publication) | 01/2026 \u2013 04/2026 Conducted a systematic review of 50 research papers, analyzing Python-based LLM \uf0b7 applications to identify automation trends in e-commerce. Analyzed business data regarding hallucination rates and data privacy bias to provide \uf0b7 strategic recommendations for AI integration. Hostel Management & Event Registration Platforms | 08/2024 \u2013 03/2025 Built a role-based system with SQL-backed dashboards, managing real-time data for \uf0b7 200+ campus residents and users. Integrated a secure QR payment flow , reducing fraudulent registrations by 100% \uf0b7 through automated verification logic.",
+        "bullets": [],
+        "link": null
+      }
+    ],
+    "certifications": [
+      "AWS Solutions Architecture Job Simulation, Fourage",
+      "\uf0b7",
+      "Deep Learning , NPTEL",
+      "\uf0b7",
+      "Python Essentials and Fundamentals of AI and ML, VITyarthi",
+      "\uf0b7"
+    ],
+    "keywords": [
+      "data",
+      "club",
+      "sql",
+      "01",
+      "2024",
+      "2026",
+      "ai",
+      "bhopal",
+      "business",
+      "commerce",
+      "python",
+      "reporting",
+      "vit",
+      "vit bhopal",
+      "04",
+      "04 2026",
+      "100",
+      "2025",
+      "based",
+      "com",
+      "computer",
+      "data visualization",
+      "event",
+      "excel",
+      "management"
+    ],
+    "total_experience_years": 0
+  },
+  "metadata": {
+    "parsing_version": "1.3.0",
+    "word_count": 422,
+    "section_count": 6,
+    "skill_count": 25,
+    "experience_item_count": 3,
+    "estimated_experience_years": 0,
+    "estimated_seniority": "unknown",
+    "completeness_score": 0.68,
+    "parsing_confidence": 0.69,
+    "section_confidence": 0.5,
+    "section_confidence_available": true,
+    "section_weights": {
+      "experience": 0.4,
+      "skills": 0.3,
+      "education": 0.2,
+      "summary": 0.1
+    },
+    "quality_warnings": [],
+    "pipeline": "layout_aware",
+    "section_confidence_detail": {
+      "summary": 0.2,
+      "experience": 0.4,
+      "projects": 0.65,
+      "skills": 0.65,
+      "education": 0.7,
+      "certifications": 0.4
+    }
+  }
+}

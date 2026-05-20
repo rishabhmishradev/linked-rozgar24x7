@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.git/
+.DS_Store
+Thumbs.db
+*.log
+vite-dev.log
+vite-dev.err.log
+tsconfig.tsbuildinfo
+ts_errors.txt
+ts_errors_utf8.txt

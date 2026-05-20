@@ -1,0 +1,33 @@
+{
+  "experience": [
+    {
+      "header": "Singapore | Assistant Vice President OCBC Bank",
+      "role": "Assistant Vice President",
+      "company": "OCBC Bank",
+      "duration": "",
+      "bullets": [
+        "Engineered end-to-end delivery for 4+ strategic initiatives per quarter, ensuring 100% alignment with operational and regulatory compliance mandates for Assistant Vice President at Singapore",
+        "Optimized cross-functional collaboration across 10+ key stakeholders, reducing requirement ambiguity and closing documentation gaps within a 48-hour turnaround window for Assistant Vice President at Singapore",
+        "Streamlined led discovery workshops with Business Analysts and Scrum Masters to define KPIs and success metrics for 6+ major product releases for Assistant Vice President at Singapore",
+        "Implemented product backlogs in partnership with Product Owners, consistently delivering 20+ user stories per sprint with a 95% sprint goal achievement rate for Assistant Vice President at Singapore"
+      ],
+      "years": [],
+      "date_ranges": [],
+      "skills_inferred": []
+    }
+  ],
+  "education": [
+    {
+      "text": "Indian School of Business | Women Leadership Program | Mumbai, India | 2023",
+      "degree": "Women Leadership Program",
+      "institution": "Indian School of Business",
+      "year": "2023"
+    },
+    {
+      "text": "Vellore Institute of Technology | Bachelor of Engineering (B.E.) | Bengaluru, India | 2018",
+      "degree": "Bachelor of Engineering (B.E.)",
+      "institution": "Vellore Institute of Technology",
+      "year": "2018"
+    }
+  ]
+}

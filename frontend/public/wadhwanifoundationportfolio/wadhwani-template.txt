@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/wadhwanifoundationportfolio/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Rozgar24x7 · Partnership Program — Wadhwani Foundation</title>
+    <meta
+      name="description"
+      content="Partner with Rozgar24x7 to give your candidates an unfair advantage with free premium resume enhancement credits."
+    />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/screenshot-512x512.png"
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="rozgar-partnership.css" />
+  </head>
+  <body>
+    <div class="wadhwani-banner">
+      <div class="wf-logo-wrap">
+        <img
+          src="assets/resumes/Wadhwani-Foundation-Logo.webp"
+          alt="Wadhwani Foundation"
+          class="wf-logo-img-small"
+        />
+      </div>
+      <div class="sep"></div>
+      <span>Exclusive Partnership Presentation</span>
+    </div>
+
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <img
+            src="assets/resumes/rozgar24x7_logo.png"
+            alt="Rozgar24x7"
+            class="rozgar-img-logo"
+          />
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#results">Results</a>
+          <a href="#case-studies">Case Studies</a>
+          <a href="#wadhwani-benefits">Partnership</a>
+          <a href="#footer">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button id="theme-toggle" aria-label="Toggle dark mode">
+            <i data-lucide="moon" width="18" height="18"></i>
+          </button>
+          <a
+            href="https://www.rozgar24x7.com/ats-analysis"
+            target="_blank"
+            class="btn-primary nav-btn-desktop"
+            >Check ATS Score</a
+          >
+          <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div id="mobile-drawer">
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#results" class="drawer-link">Results</a>
+      <a href="#case-studies" class="drawer-link">Case Studies</a>
+      <a href="#wadhwani-benefits" class="drawer-link">Partnership</a>
+      <a href="#footer" class="drawer-link">Contact</a>
+      <a
+        href="https://www.rozgar24x7.com/ats-analysis"
+        target="_blank"
+        class="btn-primary"
+        style="text-align: center; justify-content: center; margin-top: 1rem"
+        >Check ATS Score</a
+      >
+    </div>
+
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="collaboration-lockup animate">
+          <div class="partner-logo-zone">
+            <img
+              src="assets/resumes/Wadhwani-Foundation-Logo.webp"
+              alt="Wadhwani Foundation"
+              class="wf-logo-img-large"
+            />
+          </div>
+          <div class="connector">×</div>
+          <div class="rozgar-logo-zone">
+            <img
+              src="assets/resumes/rozgar24x7_logo.png"
+              alt="Rozgar24x7"
+              class="rozgar-img-logo-large"
+            />
+          </div>
+        </div>
+        <div class="hero-badge animate">
+          <span class="dot"></span>
+          EXCLUSIVE PARTNERSHIP PROGRAM · WADHWANI FOUNDATION
+        </div>
+        <h1 class="hero-headline animate">
+          <span class="line1">Welcome,</span>
+          <span class="line2 gradient-text">Wadhwani Foundation</span>
+        </h1>
+        <p class="hero-sub animate">
+          Proposal for an exclusive free premium access partnership
+          — giving your candidates an unfair advantage in today's competitive
+          job market.
+        </p>
+        <div class="hero-cta animate">
+          <a
+            href="https://www.rozgar24x7.com/ats-analysis"
+            target="_blank"
+            class="btn-primary"
+            >Check ATS Score Now &rarr;</a
+          >
+          <a href="#expect" class="btn-ghost">Explore Partnership</a>
+        </div>
+
+        <div class="live-counter animate">
+          <span class="live-dot"></span>
+          <span
+            >Live: <strong id="dynamic-resume-count">14</strong> resumes
+            enhanced in the last hour</span
+          >
+        </div>
+
+        <div class="trust-bar animate">
+          <div class="trust-stat">
+            <span class="num" id="live-ats-count">10,000+</span>
+            <span class="lbl">ATS Checked</span>
+          </div>
+          <div class="trust-stat">
+            <span class="num">24hr</span>
+            <span class="lbl">Resume Turnaround</span>
+          </div>
+          <div class="trust-stat">
+            <span class="num">91%</span>
+            <span class="lbl">Avg. ATS Score After</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <span class="eyebrow animate">About Rozgar24x7</span>
+            <h2 class="text-3xl animate" style="margin-bottom: 1.25rem">
+              Resume Enhancement That Actually Gets Candidates Hired
+            </h2>
+            <p class="animate subtitle-text">
+              Resume24x7 is a 24-hour resume enhancement and ATS optimization
+              platform, helping candidates improve their job readiness with
+              expert-backed resume support. We combine AI precision with human
+              expertise to deliver resumes that pass modern ATS filters and
+              impress hiring managers.
+            </p>
+            <p class="animate subtitle-text" style="margin-bottom: 1.5rem">
+              Our platform has helped candidates from diverse backgrounds —
+              operations managers, backend engineers, and analytics
+              professionals — dramatically improve their interview call rates
+              through targeted resume transformations.
+            </p>
+            <div class="about-chips animate">
+              <span class="chip">ATS Score Optimization</span>
+              <span class="chip">Expert Human Review</span>
+              <span class="chip">24-Hour Delivery</span>
+            </div>
+          </div>
+          <div class="animate" style="display: flex; justify-content: center">
+            <div class="score-card">
+              <div class="score-card-header">
+                <div>
+                  <div class="score-card-title">Resume Score Report</div>
+                  <div class="score-card-name">Rahul Sharma</div>
+                </div>
+                <span class="status-badge-good">Optimized</span>
+              </div>
+              <div class="score-circle-wrap">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="56"
+                    fill="none"
+                    stroke="var(--border)"
+                    stroke-width="10"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="56"
+                    fill="none"
+                    stroke="var(--primary)"
+                    stroke-width="10"
+                    stroke-dasharray="352"
+                    stroke-dashoffset="31"
+                    stroke-linecap="round"
+                    transform="rotate(-90 70 70)"
+                  />
+                </svg>
+                <div class="score-circle-label">
+                  <span class="pct">91%</span>
+                  <span class="sub">ATS<br />Compatibility</span>
+                </div>
+              </div>
+              <div class="score-rows">
+                <div class="score-row">
+                  <span class="label">Keywords Match</span
+                  ><span class="check">✓ Passed</span>
+                </div>
+                <div class="score-row">
+                  <span class="label">Formatting</span
+                  ><span class="check">✓ Passed</span>
+                </div>
+                <div class="score-row">
+                  <span class="label">Summary Section</span
+                  ><span class="check">✓ Passed</span>
+                </div>
+                <div class="score-row">
+                  <span class="label">Skills Alignment</span
+                  ><span class="check">✓ Passed</span>
+                </div>
+              </div>
+              <div class="score-card-footer">1 minor suggestion pending</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section-pad">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 2rem">
+          <span class="eyebrow animate">Real Results</span>
+          <h2 class="text-3xl animate" style="margin-bottom: 1rem">
+            From Overlooked to Interview-Ready
+          </h2>
+          <p
+            class="animate subtitle-text text-center"
+            style="max-width: 560px; margin: 0 auto"
+          >
+            Click any resume to see the full transformation. Real candidates.
+            Real impact.
+          </p>
+        </div>
+
+        <div class="results-strip animate">
+          <div class="results-strip-item">
+            <span class="results-strip-num">5000+</span>
+            <span class="results-strip-lbl">Candidates Enhanced</span>
+          </div>
+          <div class="results-strip-sep"></div>
+          <div class="results-strip-item">
+            <span class="results-strip-num">+43</span>
+            <span class="results-strip-lbl">Avg. ATS Points Gained</span>
+          </div>
+          <div class="results-strip-sep"></div>
+          <div class="results-strip-item">
+            <span class="results-strip-num">86%</span>
+            <span class="results-strip-lbl">Avg. Final ATS Score</span>
+          </div>
+          <div class="results-strip-sep"></div>
+          <div class="results-strip-item">
+            <span class="results-strip-num">24hr</span>
+            <span class="results-strip-lbl">Delivery Time</span>
+          </div>
+        </div>
+
+        <div class="res-tabs animate" id="res-tabs">
+          <button class="res-tab active" data-candidate="ds">
+            Dhiraj Shisat
+          </button>
+          <button class="res-tab" data-candidate="vg">Vishal Gawade</button>
+          <button class="res-tab" data-candidate="skp">Sanjiv Pandey</button>
+        </div>
+
+        <div class="res-comparison animate" id="res-comparison">
+          <div class="res-card" id="res-before-card">
+            <div class="res-card-header">
+              <div class="res-label-col">
+                <span class="res-label">Original Resume</span>
+                <span class="res-status-text text-bad">Before Enhancement</span>
+              </div>
+              <span class="res-ats-badge res-ats-bad" id="res-score-before"
+                >ATS 48</span
+              >
+            </div>
+            <div class="res-thumb-wrap" id="res-thumb-before">
+              <img
+                src="assets/resumes/Dhiraj_previous.jpeg"
+                alt="Before resume"
+                id="res-img-before"
+              />
+              <div class="res-thumb-overlay">
+                <div class="res-zoom-hint">
+                  <i data-lucide="zoom-in" width="18" height="18"></i> View Full
+                  Resume
+                </div>
+              </div>
+            </div>
+            <div class="res-problems" id="res-problems">
+              <div class="res-prob-item">
+                <i data-lucide="x-circle" width="16" height="16"></i
+                ><span>Cloud &amp; cybersecurity focus</span>
+              </div>
+              <div class="res-prob-item">
+                <i data-lucide="x-circle" width="16" height="16"></i
+                ><span>General management bullets</span>
+              </div>
+              <div class="res-prob-item">
+                <i data-lucide="x-circle" width="16" height="16"></i
+                ><span>No specific analytics tools listed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="res-center-col">
+            <div class="res-score-lift" id="res-lift-badge">
+              <div>
+                <span class="res-lift-num" id="res-lift-num">+38</span>
+                <span class="res-lift-lbl">Pts Gained</span>
+              </div>
+              <div class="res-arrow-icon">
+                <i data-lucide="arrow-right" width="24" height="24"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="res-card" id="res-after-card">
+            <div class="res-card-header">
+              <div class="res-label-col">
+                <span class="res-label">Rozgar24x7 Enhanced</span>
+                <span class="res-status-text text-good">After Enhancement</span>
+              </div>
+              <span class="res-ats-badge res-ats-good" id="res-score-after"
+                >ATS 86</span
+              >
+            </div>
+            <div class="res-thumb-wrap" id="res-thumb-after">
+              <img
+                src="assets/resumes/Dhiraj_after.jpeg"
+                alt="After resume"
+                id="res-img-after"
+              />
+              <div class="res-thumb-overlay">
+                <div class="res-zoom-hint">
+                  <i data-lucide="zoom-in" width="18" height="18"></i> View Full
+                  Resume
+                </div>
+              </div>
+            </div>
+            <div class="res-improvements" id="res-improvements">
+              <div class="res-impr-item">
+                <i data-lucide="check-circle" width="16" height="16"></i
+                ><span>Dedicated analytics projects</span>
+              </div>
+              <div class="res-impr-item">
+                <i data-lucide="check-circle" width="16" height="16"></i
+                ><span>Clear KPI reporting metrics</span>
+              </div>
+              <div class="res-impr-item">
+                <i data-lucide="check-circle" width="16" height="16"></i
+                ><span>A/B testing methodologies added</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-score-track-wrap animate">
+          <div class="res-track-labels">
+            <span class="track-bad"
+              >Before: <span id="res-track-before">48</span></span
+            >
+            <span class="res-track-title">ATS Score Improvement</span>
+            <span class="track-good"
+              >After: <span id="res-track-after">86</span></span
+            >
+          </div>
+          <div class="res-score-track">
+            <div
+              class="res-track-fill-before"
+              id="res-fill-before"
+              style="--tw: 48%"
+            ></div>
+            <div
+              class="res-track-fill-after"
+              id="res-fill-after"
+              style="--tw: 38%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies" class="section-pad">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 3rem">
+          <span class="eyebrow animate">Real Results</span>
+          <h2 class="text-3xl animate" style="margin-bottom: 1rem">
+            Real Resumes. Measurable Impact.
+          </h2>
+          <p
+            class="animate subtitle-text text-center"
+            style="max-width: 600px; margin: 0 auto"
+          >
+            Our proprietary process transforms standard resumes into
+            high-performing, interview-generating assets — every time.
+          </p>
+        </div>
+
+        <div class="cs-grid animate" id="cs-container"></div>
+      </div>
+    </section>
+
+    <section id="expect" class="section-pad">
+      <div class="container" style="max-width: 800px">
+        <div class="text-center" style="margin-bottom: 2.5rem">
+          <span class="eyebrow animate"
+            >What Rozgar24x7 Brings to Wadhwani Foundation</span
+          >
+          <h2
+            class="text-3xl animate"
+            style="margin-bottom: 1rem; line-height: 1.2"
+          >
+            We become an extension of your mission
+          </h2>
+          <p class="animate subtitle-text text-center">
+            giving every candidate your foundation supports a stronger shot at
+            the career they deserve.
+          </p>
+        </div>
+        <div class="card animate" style="margin-bottom: 1.5rem; padding: 2rem">
+          <div class="expect-row">
+            <div class="expect-icon">
+              <i data-lucide="gift" width="20" height="20"></i>
+            </div>
+            <div>
+              <strong>Free Premium Access for Every Candidate</strong>
+              <p class="subtitle-text" style="margin-top: 4px; font-size: 14px">
+                Every individual referred by Wadhwani Foundation receives 500
+                free premium credits — no cost, no sign-up friction, no barrier
+                between them and a better resume.
+              </p>
+            </div>
+          </div>
+
+          <div class="expect-row">
+            <div class="expect-icon">
+              <i data-lucide="scan-line" width="20" height="20"></i>
+            </div>
+            <div>
+              <strong>ATS Score Analysis in Minutes</strong>
+              <p class="subtitle-text" style="margin-top: 4px; font-size: 14px">
+                Candidates get an instant ATS compatibility score on their
+                existing resume — showing exactly where they stand before they
+                apply anywhere.
+              </p>
+            </div>
+          </div>
+
+          <div class="expect-row">
+            <div class="expect-icon">
+              <i data-lucide="wand-2" width="20" height="20"></i>
+            </div>
+            <div>
+              <strong>Expert-Backed Resume Enhancement</strong>
+              <p class="subtitle-text" style="margin-top: 4px; font-size: 14px">
+                Each resume is reviewed, restructured, and rewritten by our team
+                within 24 hours — aligned to the actual roles your candidates
+                are targeting.
+              </p>
+            </div>
+          </div>
+
+          <div class="expect-row">
+            <div class="expect-icon">
+              <i data-lucide="trending-up" width="20" height="20"></i>
+            </div>
+            <div>
+              <strong>Measurable Career Readiness Improvement</strong>
+              <p class="subtitle-text" style="margin-top: 4px; font-size: 14px">
+                We don't just polish resumes. We track score improvement,
+                keyword alignment, and readiness metrics so the foundation can
+                see the real impact on its community.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="expect-row"
+            style="border-bottom: none; margin-bottom: 0; padding-bottom: 0"
+          >
+            <div class="expect-icon">
+              <i data-lucide="users" width="20" height="20"></i>
+            </div>
+            <div>
+              <strong>A Dedicated Partnership Support Line</strong>
+              <p class="subtitle-text" style="margin-top: 4px; font-size: 14px">
+                Your foundation gets a direct contact at Rozgar24x7 — for
+                onboarding help, bulk credit activation, candidate queries, and
+                anything in between.
+              </p>
+            </div>
+          </div>
+        </div>
+        <blockquote class="partner-quote animate">
+          "Wadhwani Foundation invests in people. We make sure those people show
+          up to every opportunity with a resume that reflects exactly how
+          capable they are."
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="cta" class="section-pad">
+      <div class="container" style="max-width: 700px; text-align: center">
+        <span class="eyebrow animate">Ready to Partner?</span>
+        <h2 class="text-3xl animate" style="margin-bottom: 1rem">
+          Give Your Candidates an Unfair Advantage
+        </h2>
+        <a
+          href="https://www.rozgar24x7.com/ats-analysis"
+          target="_blank"
+          class="btn-primary animate"
+          style="font-size: 15px; padding: 14px 36px; margin-bottom: 1.75rem"
+          >Check ATS Score Now &rarr;</a
+        >
+        <div class="cta-chips animate">
+          <span
+            ><i data-lucide="check" width="13" height="13"></i> No cost to your
+            organization</span
+          >
+          <span
+            ><i data-lucide="check" width="13" height="13"></i> Live in under 24
+            hours</span
+          >
+          <span
+            ><i data-lucide="check" width="13" height="13"></i> Dedicated
+            partnership support</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <div class="nav-logo" style="margin-bottom: 0.75rem">
+            <img
+              src="assets/resumes/rozgar24x7_logo.png"
+              alt="Rozgar24x7"
+              class="rozgar-img-logo"
+            />
+          </div>
+          <p
+            class="subtitle-text"
+            style="margin-bottom: 1rem; max-width: 220px; font-size: 14px"
+          >
+            Resume enhancement that actually gets candidates hired — in 24
+            hours.
+          </p>
+
+        </div>
+        <div class="footer-col">
+          <div class="footer-heading">Quick Links</div>
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#results">Results</a>
+          <a href="#expect">Partnership</a>
+          <a href="#footer">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-heading">Contact Us</div>
+          <p class="subtitle-text" style="font-size: 14px; margin-bottom: 4px">
+            Partner enquiries:
+          </p>
+          <a
+            href="mailto:connect@rozgar24x7.com"
+            class="accent-text"
+            style="
+              font-weight: 600;
+              font-size: 14px;
+              font-family: var(--font-mono);
+            "
+            >connect@rozgar24x7.com</a
+          >
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2026 Rozgar24x7. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="cs-lightbox">
+      <button class="lightbox-close" id="cs-lb-close">
+        <i data-lucide="x"></i>
+      </button>
+      <img id="cs-lb-img" src="" alt="Resume View" />
+    </div>
+
+    <div class="res-popup" id="res-popup">
+      <div class="res-popup-inner">
+        <div class="res-popup-header">
+          <div class="res-popup-meta">
+            <span class="res-popup-tag" id="res-popup-tag">BEFORE</span>
+            <h3 class="res-popup-name" id="res-popup-name">Dhiraj Shisat</h3>
+            <span class="res-popup-role subtitle-text" id="res-popup-role"
+              >Engineering Manager</span
+            >
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <a
+              class="res-popup-download"
+              id="res-popup-dl"
+              href="#"
+              target="_blank"
+            >
+              <i data-lucide="download" width="16" height="16"></i> Download PDF
+            </a>
+            <button class="res-popup-close" id="res-popup-close">
+              <i data-lucide="x" width="20" height="20"></i>
+            </button>
+          </div>
+        </div>
+        <div class="res-popup-body">
+          <img src="" alt="Resume" id="res-popup-img" />
+        </div>
+      </div>
+    </div>
+
+    <script src="rozgar-partnership.js"></script>
+  </body>
+</html>

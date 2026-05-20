@@ -1,0 +1,102 @@
+# Robots.txt for ROZGAR 24X7 - AI Resume Builder & ATS Checker
+# Optimized for search engine crawling and indexing
+
+# Default rules for all crawlers
+User-agent: *
+Allow: /
+Allow: /ats-analysis
+Allow: /pricing
+Allow: /about
+Allow: /resume-builder
+Allow: /public/
+Allow: /assets/
+
+# Disallow private/protected/sensitive pages
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /candidate-dashboard/
+Disallow: /improve/admin/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /protected/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /*.env*
+Disallow: /node_modules/
+Disallow: /.next/
+Disallow: /build/
+Disallow: /dist/
+Disallow: /tmp/
+Disallow: *?sort=
+Disallow: *?filter=
+Disallow: *?utm_
+Disallow: /search?
+Disallow: *?page=2
+Disallow: /*/print$
+Disallow: /*/share$
+
+# Google-specific optimization
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+Request-rate: 100/1h
+
+User-agent: Googlebot-Image
+Allow: /public/
+Allow: /assets/
+
+# Bing optimization
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+Request-rate: 100/1h
+
+# Yahoo Slurp
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+# Other crawlers
+User-agent: msnbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+User-agent: Baidu
+Allow: /
+Crawl-delay: 1
+
+# Block bad crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SLF
+Disallow: /
+
+# Crawl delay for other crawlers (conservative)
+User-agent: *
+Crawl-delay: 2
+
+# Sitemaps - Primary and secondary
+Sitemap: https://www.rozgar24x7.com/sitemap.xml
+Sitemap: https://www.rozgar24x7.com/sitemap-pages.xml
+Sitemap: https://www.rozgar24x7.com/sitemap-blog.xml
+Sitemap: https://www.rozgar24x7.com/sitemap-mobile.xml
+
+# Additional metadata
+# This site is for job seekers looking for resume building and ATS checking tools
+# Keywords: resume builder, ATS checker, resume analyzer, job search tools India

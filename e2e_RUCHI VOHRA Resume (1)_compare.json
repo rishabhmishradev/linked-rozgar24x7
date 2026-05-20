@@ -1,0 +1,31 @@
+{
+  "sample": "RUCHI VOHRA Resume (1).pdf",
+  "original_ats": 36,
+  "fix_before": 36,
+  "fix_after": 40,
+  "original_sections": [
+    "unclassified",
+    "education",
+    "skills",
+    "experience",
+    "projects",
+    "certifications",
+    "achievements",
+    "contact"
+  ],
+  "optimized_sections": [
+    "unclassified",
+    "experience",
+    "projects",
+    "education",
+    "skills",
+    "certifications",
+    "achievements",
+    "contact"
+  ],
+  "original_exp": 2,
+  "optimized_exp": 2,
+  "original_skills": 0,
+  "optimized_skills": 0,
+  "optimized_preview": "RUCHI VOHRA\nruchivohra806@gmail.com | https://www.linkedin.com/in/ruchi-vohra\n\nEXPERIENCE\nAIESEC | Senior Manager, Outgoing Social Sector | Feb 2025 - Jul 2025\n- Orchestrated international social sector projects by aligning objectives with global partners across 25+ countries, resulting in a 20-point increase in volunteer satisfaction scores.\n- Boosted operational efficiency by 15% through the design and implementation of targeted training workshops and streamlined project planning workflows.\n- Elevated volunteer retention by 12% by developing comprehensive cultural training modules that improved engagement in cross-cultural initiatives.\nOPPO | Marketing Intern | Jan 2025 - Feb 2025\n- Drove a 15% growth in local store walk-in inquiries by executing a targeted voice marketing campaign and distributing 500+ promotional materials.\n- Enhanced brand visibility and customer conversion rates by 10% through proactive in-store engagement and real-time feedback collection.\n- Optimized marketing campaign performance by analyzing social media trends and delivering weekly reports that informed strategic decision-making.\n\nPROJECTS\nStudy on Consumer Preference of smartphones, OPPO | Excel\n- Condu"
+}

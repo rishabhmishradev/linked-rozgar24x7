@@ -1,0 +1,12 @@
+saved_at=2026-05-05_16-49-11
+region=ap-south-1
+
+backend_cluster=resume-agent-test-backend-ecs-cluster
+backend_service=resume-agent-test-backend-ecs-service
+backend_task_definition=arn:aws:ecs:ap-south-1:688927627267:task-definition/resume-agent-test-backend-task:64
+backend_image=688927627267.dkr.ecr.ap-south-1.amazonaws.com/resume-agent-api:backend-0.1.0-test.5
+
+frontend_cluster=resume-agent-test-frontend-ecs-cluster
+frontend_service=resume-agent-test-frontend-ecs-service
+frontend_task_definition=arn:aws:ecs:ap-south-1:688927627267:task-definition/resume-agent-test-frontend-task:69
+frontend_image=688927627267.dkr.ecr.ap-south-1.amazonaws.com/resume-agent-frontend:frontend-0.1.0-test.5
