@@ -13,6 +13,10 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 _DEFAULT_APIFY_RUNS_URL = (
     "https://api.apify.com/v2/acts/harvestapi~linkedin-profile-scraper/runs"
 )
